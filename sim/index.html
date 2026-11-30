@@ -6,7 +6,7 @@
 <title>Lukoland Sim — Editor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f3f5f8; --bg2:#ffffff; --bg3:#eef1f6; --bg4:#e3e8f0; --border:#d7deea; --border2:#c2ccdc;
@@ -134,6 +134,16 @@ body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);font
 .sign-card .thumb svg{max-width:100%;max-height:100%;}
 .sign-card .fname{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.65rem;color:var(--muted);text-align:center;word-break:break-word;line-height:1.25;}
 
+.symbol-font{font-family:'Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
+.wegweiser-row{display:flex;gap:.4rem;align-items:center;}
+.wegweiser-row input{flex:1;}
+.wegweiser-row select{width:62px;text-align:center;font-size:1.1rem;}
+.wegweiser-list{display:flex;flex-direction:column;gap:.4rem;}
+.wegweiser-tag{display:flex;align-items:center;gap:.5rem;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:.3rem .5rem;font-size:.82rem;}
+.wegweiser-tag .warr{font-size:1.1rem;width:1.4em;text-align:center;flex-shrink:0;}
+.wegweiser-tag .wtext{flex:1;}
+.wegweiser-tag button{background:none;border:none;color:var(--dim);cursor:pointer;}
+.wegweiser-tag button:hover{color:#c23030;}
 .ui-dialog{background:#fff;border:1px solid var(--border2);border-radius:10px;width:90%;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:1.3rem 1.3rem 1.1rem;display:flex;flex-direction:column;gap:.9rem;}
 .ui-dialog-msg{font-size:.92rem;color:var(--text);line-height:1.45;white-space:pre-wrap;}
 .ui-dialog-input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:.5rem .7rem;border-radius:6px;font-family:'Barlow',sans-serif;font-size:.9rem;width:100%;}
@@ -964,6 +974,7 @@ const STOP_TYPES = {
   weiterauf:  { label: 'Weiterfahrt auf andere Route', prefix: '' },
   vba:        { label: 'Verkehrsbeeinflussungsanlage (VBA)', prefix: '' },
   kreuzung:   { label: 'Kreuzung (Ampel/Stop/Vorfahrt)', prefix: '' },
+  wegweiser:  { label: 'Wegweiser Kreuzung (Pfeilwegweiser)', prefix: '' },
   kreisverkehr: { label: 'Kreisverkehr', prefix: '' },
   abfahrt_direkt: { label: 'Abfahrt ohne Vorwegweiser', prefix: 'AS' },
   uebergang: { label: 'Übergang in … (Straße läuft unter neuer Bezeichnung weiter)', prefix: '' },
@@ -1319,6 +1330,10 @@ function renderForm(){
       <input type="checkbox" id="show1000Chk" ${s.show1000===false?'':'checked'} onchange="updateStep('show1000', this.checked)">
       <label for="show1000Chk" style="font-size:.8rem">Erste (weiteste) Vorankündigung anzeigen</label>
     </div>` : ''}
+    ${s.stopType==='ausfahrt' ? `<div class="checkline">
+      <input type="checkbox" id="combineNextChk" ${s.combineNext?'checked':''} onchange="updateStep('combineNext', this.checked)">
+      <label for="combineNextChk" style="font-size:.8rem">Zusammen mit der nächsten Ausfahrt ankündigen (zwei AS gleichzeitig)</label>
+    </div>` : ''}
     ${(s.stopType==='weiterauf'||s.stopType==='uebergang') ? field('Zielcode (z.B. A5-A-1)', `<input value="${s.targetRoute||''}" placeholder="z.B. A5-A-1" oninput="updateStep('targetRoute', this.value)">`) : ''}
 
     ${s.stopType==='uebergang' ? field('Endschild', `<select onchange="updateStep('endSign', this.value)">
@@ -1338,12 +1353,12 @@ function renderForm(){
         ${[['ampel','Ampel'],['stop','Stoppschild'],['vorfahrtachten','Vorfahrt achten'],['vorfahrtstrasse','Vorfahrtstraße']].map(([v,l])=>`<option value="${v}" ${s.kreuzungTyp===v?'selected':''}>${l}</option>`).join('')}
       </select>`) : ''}
 
-    <div class="field">
+    ${s.stopType!=='wegweiser' ? `<div class="field">
       <label>Weitere Ziele (max. 3, zusätzlich zum Namen)</label>
       <input value="${(s.extraDests&&s.extraDests[0])||''}" placeholder="Ziel 2" oninput="updateExtraDest(0, this.value)" style="margin-bottom:.3rem">
       <input value="${(s.extraDests&&s.extraDests[1])||''}" placeholder="Ziel 3" oninput="updateExtraDest(1, this.value)" style="margin-bottom:.3rem">
       <input value="${(s.extraDests&&s.extraDests[2])||''}" placeholder="Ziel 4" oninput="updateExtraDest(2, this.value)">
-    </div>
+    </div>` : ''}
 
     <div class="field">
       <label>Schild</label>
@@ -1354,14 +1369,18 @@ function renderForm(){
 
     ${field('Beschreibungstext (erscheint unter dem Schild)', `<textarea oninput="updateStep('customText', this.value)" placeholder="Wird sonst automatisch generiert…">${s.customText||''}</textarea>`)}
 
-    <div class="field">
+    ${s.stopType==='wegweiser' ? `<div class="field">
+      <label>Ziele mit Richtung (max. 4, je eins übereinander)</label>
+      <div class="wegweiser-list" id="wegweiserList"></div>
+      ${(s.wegweiserEntries||[]).length < 4 ? `<button class="btn small" style="margin-top:.4rem" onclick="addWegweiserEntry()">+ Ziel hinzufügen</button>` : ''}
+    </div>` : `<div class="field">
       <label>${s.stopType==='kreisverkehr' ? 'Ausfahrten des Kreisverkehrs' : (s.stopType==='kreuzung' ? 'Kreuzende Straßen' : 'Angrenzende Routen')}</label>
       <div class="adj-list" id="adjList"></div>
       <div class="adj-row" style="margin-top:.4rem">
         <input type="text" id="newAdjInput" placeholder="${s.stopType==='kreisverkehr'||s.stopType==='kreuzung' ? 'z.B. L7 oder Straßenname' : 'z.B. A82'}" onkeydown="if(event.key==='Enter')addAdj()">
         <button class="btn small" onclick="addAdj()">+ Hinzufügen</button>
       </div>
-    </div>
+    </div>`}
 
     <button class="btn small" onclick="duplicateStep(${activeStepIdx})">Step duplizieren</button>
     <button class="btn danger small" onclick="deleteStep(${activeStepIdx})">Step löschen</button>
@@ -1369,6 +1388,7 @@ function renderForm(){
   `;
   panel.innerHTML = html;
   renderAdjList();
+  if(s.stopType==='wegweiser') renderWegweiserList();
 }
 
 function stepTypeSwitcher(s){
@@ -1433,6 +1453,50 @@ function updateAdjDests(i, val){
   const route = PROJECT.routes[activeRouteKey];
   const s = curSteps(route)[activeStepIdx];
   s.adj[i].extraDests = val.split('|').map(x=>x.trim()).filter(Boolean);
+  renderPreview();
+}
+
+const WEGWEISER_ARROWS = ['🡸','🡹','🡺','🡼','🡽'];
+
+function renderWegweiserList(){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  const el = document.getElementById('wegweiserList');
+  if(!el) return;
+  s.wegweiserEntries = s.wegweiserEntries || [];
+  el.innerHTML = s.wegweiserEntries.map((w,i)=>`
+    <div class="wegweiser-row">
+      <select class="symbol-font" onchange="updateWegweiserEntry(${i},'dir',this.value)">
+        ${WEGWEISER_ARROWS.map(a=>`<option value="${a}" ${w.dir===a?'selected':''}>${a}</option>`).join('')}
+      </select>
+      <input type="text" value="${w.dest||''}" placeholder="Zielname" oninput="updateWegweiserEntry(${i},'dest',this.value)">
+      <button class="btn small danger" onclick="removeWegweiserEntry(${i})">✕</button>
+    </div>
+  `).join('') || '<div style="color:var(--dim);font-size:.76rem">keine Ziele</div>';
+}
+
+function addWegweiserEntry(){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.wegweiserEntries = s.wegweiserEntries || [];
+  if(s.wegweiserEntries.length >= 4) return;
+  s.wegweiserEntries.push({ dest:'', dir: WEGWEISER_ARROWS[0] });
+  renderWegweiserList();
+  renderPreview();
+}
+
+function removeWegweiserEntry(i){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.wegweiserEntries.splice(i,1);
+  renderForm();
+  renderPreview();
+}
+
+function updateWegweiserEntry(i, field, val){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.wegweiserEntries[i][field] = val;
   renderPreview();
 }
 
@@ -1687,7 +1751,7 @@ function buildViewerTemplate(dataBlock){
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Lukoland Sim</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+Symbols&family=Noto+Sans+Symbols+2&display=swap" rel="stylesheet">
 <style>
 :root{--sky-top:#8fd6f0;--sky-bot:#c9ecf8;--gantry-grey:#9aa3ab;--pole:#4a5057;--a-green:#0a7a3c;--a-green-d:#065c2c;--s-blue:#1a4fa0;--ink:#1b2430;--muted:#5c6b80;--accent:#c0392b;--border:#e3e8ee;--panel-bg:#f7f9fb;color-scheme:light;}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
@@ -2102,6 +2166,19 @@ function simPhaseInfo(s, storedPhase){
   return { isAnnouncement:false };
 }
 
+function simStartPhaseFor(idx){
+  if(idx<=0) return 0;
+  const prevS = simFindStopAt(idx-1);
+  const curS = simFindStopAt(idx);
+  if(prevS.stopType==='ausfahrt' && prevS.combineNext && curS.stopType==='ausfahrt'){
+    const list = simVorwegweiserList(curS);
+    let skip = 0;
+    while(skip < list.length && list[skip].style==='far') skip++;
+    return Math.min(skip, Math.max(0, list.length-1));
+  }
+  return 0;
+}
+
 function simNextStopName(pos){
   for(let p=pos+1;p<simState.realIdxList.length;p++){
     const st = simFindStopAt(p);
@@ -2152,13 +2229,25 @@ function simRenderStep(){
     // ── Weite Vorankündigung (z.B. 1000m/800m/1500m): echtes AS/Kreuz-Schild aus deinen SVGs, keine Pfeile ──
     phaseLabel = 'Vorankündigung · ' + pInfo.dist;
     const icon1000 = s.stopType==='kreuz' ? SIGNS['Icon1000Kreuz'] : SIGNS['Icon1000AS'];
-    const board = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
-        <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${icon1000}</div>
-        ${s.num?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed',sans-serif">${s.num}</span></div>`:''}
-        <div class="dest-block" style="text-align:center">${simDestLines(s).join('<br>')}</div>
+    function buildFarBoard1000(s2, cls2){
+      const icon2 = s2.stopType==='kreuz' ? SIGNS['Icon1000Kreuz'] : SIGNS['Icon1000AS'];
+      return `<div class="sign-board-single${(cls2!=='a'?' '+cls2:'')}" style="min-width:170px">
+        <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${icon2}</div>
+        ${s2.num?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls2==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed',sans-serif">${s2.num}</span></div>`:''}
+        <div class="dest-block" style="text-align:center">${simDestLines(s2).join('<br>')}</div>
         <div style="text-align:center;margin-top:.3rem;font-size:.78rem;opacity:.9">${pInfo.dist}</div>
       </div>`;
-    clusterHtml = `<div class="sign-cluster">${simPostsWrap(board)}</div>`;
+    }
+    const board = buildFarBoard1000(s, cls);
+    const nextStopFar = s.stopType==='ausfahrt' && s.combineNext ? simState.steps[simState.realIdxList[pos+1]] : null;
+    if(nextStopFar && nextStopFar.stopType==='ausfahrt'){
+      const nextRouteFar = nextStopFar.routeOverride || route.name;
+      const clsNextFar = badgeClassLocal(nextRouteFar);
+      const board2 = buildFarBoard1000(nextStopFar, clsNextFar);
+      clusterHtml = `<div class="sign-cluster gantry-mode">${simPostsWrap(board)}${simPostsWrap(board2)}</div>`;
+    } else {
+      clusterHtml = `<div class="sign-cluster">${simPostsWrap(board)}</div>`;
+    }
 
   } else if(phased && pInfo.isAnnouncement && pInfo.style==='near' && s.stopType==='kreuz' && adj.length>0){
     // ── Nahe Vorankündigung an Autobahnkreuzen/-dreiecken (500m-Stil): oben bis zu 4 Routennummern
@@ -2323,6 +2412,19 @@ function simRenderStep(){
         ${iconK?`<div style="position:absolute;bottom:-10px;left:-10px;width:26px;height:26px;background:#fff;border:2px solid #1b2430;border-radius:4px;padding:2px;box-sizing:border-box">${iconK}</div>`:''}
       </div>`;
     clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardK)}</div>`;
+
+  } else if(s.stopType==='wegweiser'){
+    // ── Wegweiser Kreuzung: bis zu 4 weiße Pfeilwegweiser-Tafeln übereinander, je ein Ziel + Richtungspfeil ──
+    phaseLabel = 'Wegweiser';
+    const entries = (s.wegweiserEntries||[]).filter(w=>w.dest);
+    const tafeln = (entries.length ? entries : [{dest:s.name||'Ziel', dir:'🡹'}]).map(w=>`
+      <div style="background:#fff;color:#1b2430;border:3px solid #1b2430;border-radius:3px;padding:.5rem .9rem;display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;min-width:170px;max-width:280px;">
+        <span class="symbol-font" style="font-size:1.3rem;line-height:1">${w.dir||'🡹'}</span>
+        <span>${w.dest}</span>
+      </div>
+    `).join('<div style="height:3px"></div>');
+    const boardW = `<div style="display:flex;flex-direction:column;align-items:center">${tafeln}</div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardW)}</div>`;
 
   } else if(s.stopType==='kreisverkehr'){
     // ── Kreisverkehr: Wegweiser mit Zielbeschriftung, Kreisel-Icon nur als kleines Eck-Badge ──
