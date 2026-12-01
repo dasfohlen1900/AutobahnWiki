@@ -1128,7 +1128,7 @@ function renderRouteList(){
       <label style="display:flex;align-items:center;gap:.3rem;margin-right:.4rem" onclick="event.stopPropagation()" title="In Simulator-Auswahl anzeigen">
         <input type="checkbox" ${shown?'checked':''} onchange="toggleRouteShowInSim('${k}', this.checked)">
       </label>
-      <div><div class="rname">${r.name}</div><div class="rmeta">${r.stepsA.filter(s=>s.type==='stop').length} / ${r.stepsB.filter(s=>s.type==='stop').length} Steps (A/B)</div></div>
+      <div><div class="rname">${roadShieldHtml(r.name)}</div><div class="rmeta">${r.stepsA.filter(s=>s.type==='stop').length} / ${r.stepsB.filter(s=>s.type==='stop').length} Steps (A/B)</div></div>
       <span class="del-x" title="Duplizieren" onclick="event.stopPropagation();duplicateRoute('${k}')">⧉</span>
       <span class="del-x" title="Löschen" onclick="event.stopPropagation();deleteRoute('${k}')">✕</span>
     </div>`;
@@ -1448,7 +1448,7 @@ function renderAdjList(){
   el.innerHTML = (s.adj||[]).map((a,i)=>`
     <div class="adj-tag" style="flex-direction:column;align-items:stretch;gap:.3rem">
       <div style="display:flex;align-items:center;gap:.4rem">
-        <span>${a.code}</span>
+        ${roadShieldHtml(a.code)}
         <button onclick="removeAdj(${i})" style="margin-left:auto">✕</button>
       </div>
       <input type="text" value="${(a.extraDests||[]).join(' | ')}" placeholder="eigene Ziele dieser Rampe, getrennt mit |" oninput="updateAdjDests(${i}, this.value)" style="font-family:'Barlow',sans-serif;font-size:.78rem;padding:.3rem .5rem;border-radius:4px;border:1px solid var(--border2);background:#fff">
@@ -1563,6 +1563,12 @@ function narrativeFor(route, s, idx, steps){
   return sentences.join(' ');
 }
 
+function roadShieldHtml(code){
+  if(!code) return '';
+  const letter = String(code).trim().charAt(0).toUpperCase();
+  const cls = 'ALCKS'.includes(letter) ? ('road-shield-'+letter) : '';
+  return `<span class="road-shield ${cls}">${code}</span>`;
+}
 function badgeClassLocal(code){
   if(!code) return 'a';
   if(/^S\d/.test(code)) return 's';
@@ -2264,11 +2270,11 @@ function simRenderStep(){
     phaseLabel = 'Vorankündigung · ' + pInfo.dist;
     const icon = SIGNS['PfeilGeradeausRechts'];
     const geradeausLinesK = simGeradeausDests(pos).join('<br>');
-    const ownLines = [displayRoute].concat((s.extraDests||[]).filter(Boolean)).slice(0,4);
+    const ownLines = [roadShieldHtml(displayRoute)].concat((s.extraDests||[]).filter(Boolean)).slice(0,4);
     const adjForRight = adj;
     const rightBlocksHtml = adjForRight.map(a=>{
-      const aLines = [a.code].concat((a.extraDests||[]).filter(Boolean));
-      return `<div style="margin-bottom:.35rem">${aLines.map((l,i)=>i===0?`<b>${l}</b>`:l).join('<br>')}</div>`;
+      const aLines = [roadShieldHtml(a.code)].concat((a.extraDests||[]).filter(Boolean));
+      return `<div style="margin-bottom:.35rem">${aLines.join('<br>')}</div>`;
     }).join('');
     const board = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:250px;max-width:360px">
         <div style="font-size:.66rem;opacity:.9;text-align:left;margin-bottom:.3rem">${geradeausLinesK}</div>
