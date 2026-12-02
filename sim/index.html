@@ -288,6 +288,7 @@ const SIGNS = {"Icon1000AS":"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xli
 const STOP_TYPES = {
   ausfahrt:   { label: 'Ausfahrt / Anschlussstelle', prefix: 'AS' },
   kreuz:      { label: 'Autobahnkreuz / Dreieck',     prefix: '' },
+  autobahnende: { label: 'Autobahnende (mit Vorankündigung)', prefix: '' },
   schild:     { label: 'Schild (direkt, keine Phasenfolge)', prefix: '' },
   weiterauf:  { label: 'Weiterfahrt auf andere Route', prefix: '' },
   vba:        { label: 'Verkehrsbeeinflussungsanlage (VBA)', prefix: '' },
@@ -956,8 +957,9 @@ function removeZusatzzeichen(i){
 // ═══════════════════════════════════════════════════════
 const VBA_A_OPTIONS = ['', '60', '80', '100', '120', 'ende', 'open', 'mergeLeft', 'mergeRight', 'x', 'clear'];
 const VBA_A_LABELS  = { '': 'Rotes Schild', '60':'60', '80':'80', '100':'100', '120':'120', 'ende':'Ende Tempolimit', 'open':'Fahrstreifen geöffnet', 'mergeLeft':'Pfeil (Spur endet/Merge), Wechsel nach links', 'mergeRight':'Pfeil (Spur endet/Merge), Wechsel nach rechts','x':'X (Spur gesperrt)', 'clear':'leer' };
-const VBA_B_OPTIONS = ['', 'Stau', 'AllesEnde', 'Ueberholverbot', 'Baustelle', 'Gegenverkehr', 'Achtung'];
-const VBA_B_LABELS  = { '':'nichts', 'Stau':'Stau', 'AllesEnde':'Alles-Ende', 'Ueberholverbot':'Überholverbot', 'Baustelle':'Baustelle', 'Gegenverkehr':'Gegenverkehr', 'Achtung':'Achtung (mit Info, z.B. Nebel, Unfall…)' };
+const VBA_B_OPTIONS = ['', 'Stau', 'AllesEnde', 'Ueberholverbot', 'UeberholverbotLKW', 'UeberholverbotEnde', 'UeberholverbotLKWEnde', 'Baustelle', 'Gegenverkehr', 'Achtung'];
+const VBA_B_ICON_MAP = { 'Ueberholverbot':'Überhol', 'UeberholverbotLKW':'LKWÜberhol', 'UeberholverbotEnde':'ÜberholEnde', 'UeberholverbotLKWEnde':'ÜberholLKWEnde' };
+const VBA_B_LABELS  = { '':'nichts', 'Stau':'Stau', 'AllesEnde':'Alles-Ende', 'Ueberholverbot':'Überholverbot', 'UeberholverbotLKW':'Überholverbot LKW', 'UeberholverbotEnde':'Überholverbot Ende', 'UeberholverbotLKWEnde':'Überholverbot LKW Ende', 'Baustelle':'Baustelle', 'Gegenverkehr':'Gegenverkehr', 'Achtung':'Achtung (mit Info, z.B. Nebel, Unfall…)' };
 
 function vbaEnsureArrays(s){
   const n = Math.max(2, laneCountFromString(s.lanes) || 2);
@@ -1519,7 +1521,7 @@ function simSwitchRoute(newKey, fromCode){
   simRenderStep();
 }
 
-function simIsPhased(s){ return s.stopType==='ausfahrt' || s.stopType==='kreuz'; }
+function simIsPhased(s){ return s.stopType==='ausfahrt' || s.stopType==='kreuz' || s.stopType==='autobahnende'; }
 
 // Vorwegweiser-Schemata: jede Phase ist 'far' (1000m-Stil: Nummer im Kreis, Name, Distanz)
 // oder 'near' (500m-Stil: Geradeaus-Ziele über dem Pfeil, Ziele rechts, Distanz unten)
@@ -1533,7 +1535,9 @@ const VORWEGWEISER_SCHEMES = {
   '2000-1000-500': [{dist:'2000 m', style:'far'}, {dist:'1000 m', style:'near'}, {dist:'500 m', style:'near'}],
   '1800-1000-500': [{dist:'1800 m', style:'far'}, {dist:'1000 m', style:'near'},{dist:'500 m', style:'near'}]
 };
+const AUTOBAHNENDE_SCHEME = [{dist:'1500 m', style:'abEnde'}, {dist:'1000 m', style:'far'}, {dist:'500 m', style:'abEnde'}];
 function simVorwegweiserList(s){
+  if(s.stopType==='autobahnende') return AUTOBAHNENDE_SCHEME;
   const scheme = VORWEGWEISER_SCHEMES[s.vorwegweiserScheme] || VORWEGWEISER_SCHEMES['1000-500'];
   return (s.show1000===false) ? scheme.slice(1) : scheme;
 }
@@ -1634,6 +1638,17 @@ function simRenderStep(){
       clusterHtml = `<div class="sign-cluster">${simPostsWrap(board)}</div>`;
     }
 
+  } else if(phased && pInfo.isAnnouncement && pInfo.style==='abEnde'){
+    // ── Autobahnende-Vorankündigung (1500m/500m): AB-Ende-Schild (Grün/Blau je nach Route) + Distanzangabe ──
+    phaseLabel = 'Vorankündigung · ' + pInfo.dist;
+    const endIconAB = (cls!=='a') ? SIGNS['ABBlauEnde'] : SIGNS['ABGrünEnde'];
+    const boardAB = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
+        <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${endIconAB}</div>
+        <div class="dest-block" style="text-align:center">Autobahnende</div>
+        <div style="text-align:center;margin-top:.3rem;font-size:.78rem;opacity:.9">${pInfo.dist}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardAB)}</div>`;
+
   } else if(phased && pInfo.isAnnouncement && pInfo.style==='near' && s.stopType==='kreuz' && adj.length>0){
     // ── Nahe Vorankündigung an Autobahnkreuzen/-dreiecken (500m-Stil): oben bis zu 4 Routennummern
     //    (eigene Route + angrenzende Autobahnen), rechts alle Ziele der angrenzenden Straßen je mit Nummer ──
@@ -1677,6 +1692,16 @@ function simRenderStep(){
         <div style="text-align:right;margin-top:.4rem;font-size:.78rem;opacity:.9">${pInfo.dist}</div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${simPostsWrap(board)}</div>`;
+
+  } else if(s.stopType==='autobahnende' && phased && !pInfo.isAnnouncement){
+    // ── Autobahnende-Schild selbst (0m) ──
+    phaseLabel = 'Autobahnende';
+    const endIconABFinal = (cls!=='a') ? SIGNS['ABBlauEnde'] : SIGNS['ABGrünEnde'];
+    const boardABFinal = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
+        <div class="custom-svg" style="width:72px;height:72px;margin:0 auto .3rem">${endIconABFinal}</div>
+        <div class="dest-block" style="text-align:center">Autobahnende</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardABFinal)}</div>`;
 
   } else if(s.stopType==='ausfahrt' ? (phased && !pInfo.isAnnouncement) : s.stopType==='abfahrt_direkt'){
     // ── Ausfahrt selbst: Ziele (Pfeil rechts, bis zu 3 weitere Ziele) + Geradeaus-Ziele (Pfeil geradeaus) auf einer Schilderbrücke ──
@@ -1784,7 +1809,8 @@ function simRenderStep(){
           ${infoText?`<span style="color:#fff;font-size:.56rem;text-align:center;line-height:1.1">${infoText}</span>`:''}
         </div>`;
       }
-      const icon = val && SIGNS[val] ? SIGNS[val] : null;
+      const iconKey = val ? (VBA_B_ICON_MAP[val] || val) : null;
+      const icon = iconKey && SIGNS[iconKey] ? SIGNS[iconKey] : null;
       const label = val ? (VBA_B_LABELS[val]||val) : '';
       return `<div style="background:#111;border-radius:4px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;padding:4px">${icon?`<div style="width:100%;height:100%">${icon}</div>`:`<span style="color:#fff;font-size:.6rem;text-align:center">${label}</span>`}</div>`;
     }
