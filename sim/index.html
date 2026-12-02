@@ -955,8 +955,9 @@ function removeZusatzzeichen(i){
 // VBA (Verkehrsbeeinflussungsanlage): je Fahrstreifen ein "A"-Schild (Tempo),
 // dazwischen je ein "B"-Schild (Stau/Alles-Ende/Überholverbot/...)
 // ═══════════════════════════════════════════════════════
-const VBA_A_OPTIONS = ['', '60', '80', '100', '120', 'ende', 'open', 'mergeLeft', 'mergeRight', 'x', 'clear'];
-const VBA_A_LABELS  = { '': 'Rotes Schild', '60':'60', '80':'80', '100':'100', '120':'120', 'ende':'Ende Tempolimit', 'open':'Fahrstreifen geöffnet', 'mergeLeft':'Pfeil (Spur endet/Merge), Wechsel nach links', 'mergeRight':'Pfeil (Spur endet/Merge), Wechsel nach rechts','x':'X (Spur gesperrt)', 'clear':'leer' };
+const VBA_A_OPTIONS = ['', '60', '80', '100', '120', 'ende60', 'ende80', 'ende100', 'ende120', 'open', 'mergeLeft', 'mergeRight', 'x', 'clear'];
+const VBA_A_LABELS  = { '': 'Rotes Schild', '60':'60', '80':'80', '100':'100', '120':'120', 'ende60':'60 Ende', 'ende80':'80 Ende', 'ende100':'100 Ende', 'ende120':'120 Ende', 'open':'Fahrstreifen geöffnet', 'mergeLeft':'Pfeil (Spur endet/Merge), Wechsel nach links', 'mergeRight':'Pfeil (Spur endet/Merge), Wechsel nach rechts','x':'X (Spur gesperrt)', 'clear':'leer' };
+const VBA_A_ENDE_ICON = { 'ende60':'TempolimitEnde60', 'ende80':'TempolimitEnde80', 'ende100':'TempolimitEnde100', 'ende120':'TempolimitEnde120' };
 const VBA_B_OPTIONS = ['', 'Stau', 'AllesEnde', 'Ueberholverbot', 'UeberholverbotLKW', 'UeberholverbotEnde', 'UeberholverbotLKWEnde', 'Baustelle', 'Gegenverkehr', 'Achtung'];
 const VBA_B_ICON_MAP = { 'Ueberholverbot':'Überhol', 'UeberholverbotLKW':'LKWÜberhol', 'UeberholverbotEnde':'ÜberholEnde', 'UeberholverbotLKWEnde':'ÜberholLKWEnde' };
 const VBA_B_LABELS  = { '':'nichts', 'Stau':'Stau', 'AllesEnde':'Alles-Ende', 'Ueberholverbot':'Überholverbot', 'UeberholverbotLKW':'Überholverbot LKW', 'UeberholverbotEnde':'Überholverbot Ende', 'UeberholverbotLKWEnde':'Überholverbot LKW Ende', 'Baustelle':'Baustelle', 'Gegenverkehr':'Gegenverkehr', 'Achtung':'Achtung (mit Info, z.B. Nebel, Unfall…)' };
@@ -1793,10 +1794,9 @@ function simRenderStep(){
       if(val==='open'){
         return `<div style="background:#111;border-radius:4px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6rem;color:#2fcf6a;line-height:1;transform:rotate(0deg)">↓</div>`;
       }
-      if(val==='ende'){
-        return `<div style="background:#fff;border:4px solid #1b2430;border-radius:50%;width:54px;height:54px;position:relative;overflow:hidden">
-          <div style="position:absolute;left:-5px;top:50%;width:64px;height:7px;background:#1b2430;transform:translateY(-50%) rotate(-35deg)"></div>
-        </div>`;
+      if(VBA_A_ENDE_ICON[val]){
+        const icon = SIGNS[VBA_A_ENDE_ICON[val]];
+        return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${icon||''}</div>`;
       }
       const label = val ? val : '';
       return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#1b2430">${label}</div>`;
