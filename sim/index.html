@@ -1655,7 +1655,6 @@ function simRenderStep(){
     //    (eigene Route + angrenzende Autobahnen), rechts alle Ziele der angrenzenden Straßen je mit Nummer ──
     phaseLabel = 'Vorankündigung · ' + pInfo.dist;
     const icon = SIGNS['PfeilGeradeausRechts'];
-    const geradeausLinesK = simGeradeausDests(pos).join('<br>');
     const ownLines = [roadShieldHtml(displayRoute)].concat((s.extraDests||[]).filter(Boolean).map(applyDestMarkup)).slice(0,4);
     const adjForRight = adj;
     const rightBlocksHtml = adjForRight.map(a=>{
@@ -1663,7 +1662,7 @@ function simRenderStep(){
       return `<div style="margin-bottom:.35rem">${aLines.join('<br>')}</div>`;
     }).join('');
     const board = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:250px;max-width:360px">
-        <div style="font-size:.66rem;opacity:.9;text-align:left;margin-bottom:.3rem">${geradeausLinesK}</div>
+        <div style="margin-bottom:.4rem">${roadShieldHtml(displayRoute)}</div>
         <div style="display:flex;align-items:flex-start;gap:.7rem">
           <div style="display:flex;align-items:flex-start;gap:.4rem">
             <div class="custom-svg" style="width:38px;height:38px;flex-shrink:0;margin-top:.1rem">${icon}</div>
@@ -1798,6 +1797,9 @@ function simRenderStep(){
         const icon = SIGNS[VBA_A_ENDE_ICON[val]];
         return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${icon||''}</div>`;
       }
+      if(val && SIGNS['Tempolimit'+val]){
+        return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${SIGNS['Tempolimit'+val]}</div>`;
+      }
       const label = val ? val : '';
       return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#1b2430">${label}</div>`;
     }
@@ -1897,7 +1899,7 @@ function simRenderStep(){
       const mainSwAttr = mainSwitchable ? ` onclick="simSwitchRoute('${mainSwitchKey}','${route.name}')"` : '';
       const mainBoard = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}${mainSwitchable?' switchable':''}"${mainSwAttr} style="min-width:150px">
           <div class="custom-svg" style="width:46px;height:40px;margin:0 auto .3rem">${straightIconK}</div>
-          <div class="dest-block" style="text-align:center">${simDestLines(s).join('<br>')}${mainSwitchable?'<br><span style="font-size:.72rem;opacity:.85">wechseln →</span>':''}</div>
+          <div class="dest-block" style="text-align:center">${(s.extraDests||[]).filter(Boolean).map(applyDestMarkup).join('<br>')}${mainSwitchable?'<br><span style="font-size:.72rem;opacity:.85">wechseln →</span>':''}</div>
           ${showNum?`<div class="junction-badge">${s.num}</div>`:''}
         </div>`;
       clusterHtml += `<div class="sign-cluster gantry-mode">`;
@@ -1906,7 +1908,7 @@ function simRenderStep(){
         const targetKey = resolveKey(a.code);
         const switchable = !!targetKey;
         const swAttr = switchable ? ` onclick="simSwitchRoute('${targetKey}','${route.name}')"` : '';
-        const rampDests = [a.code].concat((a.extraDests||[]).filter(Boolean));
+        const rampDests = [a.code].concat((a.extraDests||[]).filter(Boolean).map(applyDestMarkup));
         const adjBoard = `<div class="sign-board-single${(badgeClassLocal(a.code)!=='a'?' '+badgeClassLocal(a.code):'')}${switchable?' switchable':''}"${swAttr} style="min-width:150px">
             <div class="custom-svg" style="width:46px;height:40px;margin:0 auto .3rem">${turnIconK}</div>
             <div class="dest-block" style="text-align:center">${rampDests.join('<br>')}${switchable?'<br><span style="font-size:.72rem;opacity:.85">wechseln →</span>':''}</div>
@@ -1915,7 +1917,7 @@ function simRenderStep(){
       });
       clusterHtml += `</div>`;
     } else {
-      clusterHtml = `<div class="sign-cluster">${simPostsWrap(simBoardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null, false))}</div>`;
+      clusterHtml = `<div class="sign-cluster">${simPostsWrap(simBoardHtml(displayRoute, applyDestMarkup(s.name), s.signKey&&SIGNS[s.signKey], showNum?s.num:null, false))}</div>`;
     }
   }
 
