@@ -303,6 +303,8 @@ const STOP_TYPES = {
   tunnel:     { label: 'Tunnel',                      prefix: '' },
   bruecke:    { label: 'Brücke',                      prefix: '' },
   grenze:     { label: 'Grenzübergang',               prefix: '' },
+  tourist:    { label: 'Touristischer Hinweis',        prefix: '' },
+  autohof:    { label: 'Autohof-Hinweis',              prefix: '' },
   sonstiges:  { label: 'Sonstiges',                   prefix: '' }
 };
 
@@ -638,11 +640,11 @@ function renderForm(){
       <input type="checkbox" id="show1000Chk" ${s.show1000===false?'':'checked'} onchange="updateStep('show1000', this.checked)">
       <label for="show1000Chk" style="font-size:.8rem">Erste (weiteste) Vorankündigung anzeigen</label>
     </div>` : ''}
-    ${s.stopType==='ausfahrt' ? `<div class="checkline">
+    ${(s.stopType==='ausfahrt'||s.stopType==='kreuz') ? `<div class="checkline">
       <input type="checkbox" id="combineNextChk" ${s.combineNext?'checked':''} onchange="updateStep('combineNext', this.checked)">
-      <label for="combineNextChk" style="font-size:.8rem">Zusammen mit der nächsten Ausfahrt ankündigen (zwei AS gleichzeitig)</label>
+      <label for="combineNextChk" style="font-size:.8rem">Zusammen mit dem nächsten Punkt (Ausfahrt oder Kreuz) ankündigen</label>
     </div>` : ''}
-    ${s.stopType==='ausfahrt' && s.combineNext ? field('Abstand zur nächsten Ausfahrt (m, wird zur "far"-Distanz addiert)', `<input type="number" value="${s.combineGap||''}" placeholder="z.B. 300" oninput="updateStep('combineGap', this.value===''?'':parseInt(this.value)||0)">`) : ''}
+    ${(s.stopType==='ausfahrt'||s.stopType==='kreuz') && s.combineNext ? field('Abstand zum nächsten Punkt (m, wird zur "far"-Distanz addiert)', `<input type="number" value="${s.combineGap||''}" placeholder="z.B. 300" oninput="updateStep('combineGap', this.value===''?'':parseInt(this.value)||0)">`) : ''}
     ${(s.stopType==='weiterauf'||s.stopType==='uebergang') ? field('Zielcode (z.B. A5-A-1)', `<input value="${s.targetRoute||''}" placeholder="z.B. A5-A-1" oninput="updateStep('targetRoute', this.value)">`) : ''}
 
     ${s.stopType==='uebergang' ? field('Endschild', `<select onchange="updateStep('endSign', this.value)">
@@ -894,11 +896,18 @@ function narrativeFor(route, s, idx, steps){
   return sentences.join(' ');
 }
 
-function roadShieldHtml(code){
-  if(!code) return '';
+function roadShieldSingle(code){
   const letter = String(code).trim().charAt(0).toUpperCase();
   const cls = 'ALCKS'.includes(letter) ? ('road-shield-'+letter) : '';
   return `<span class="road-shield ${cls}">${code}</span>`;
+}
+function roadShieldHtml(code){
+  if(!code) return '';
+  // Mehrere Autobahnen auf einer Trasse (z.B. "A1/A7"): getrennt mit "/" eingeben,
+  // werden als eigenständige, jeweils korrekt eingefärbte Shields nebeneinander dargestellt.
+  const parts = String(code).split('/').map(p=>p.trim()).filter(Boolean);
+  if(parts.length <= 1) return roadShieldSingle(code);
+  return parts.map(roadShieldSingle).join(' ');
 }
 function badgeClassLocal(code){
   if(!code) return 'a';
@@ -1063,7 +1072,7 @@ function renderPreview(){
 
   function boardHtml(routeCode, destName, customSvg, numBadge){
     const cls = badgeClassLocal(routeCode);
-    const inner = customSvg ? `<div class="custom-svg">${customSvg}</div>` : `<div class="route-no">${routeCode}</div><div class="dest-block">${destName}</div>`;
+    const inner = customSvg ? `<div class="custom-svg">${customSvg}</div>` : `<div class="route-no">${roadShieldHtml(routeCode)}</div><div class="dest-block">${applyDestMarkup(destName)}</div>`;
     return `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}">${inner}${numBadge?`<div class="junction-badge">${numBadge}</div>`:''}</div>`;
   }
 
@@ -1073,7 +1082,7 @@ function renderPreview(){
     clusterHtml += `<div class="sign-cluster gantry-mode">`;
     clusterHtml += `<div style="display:flex;flex-direction:column;align-items:center">${boardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null)}<div class="sign-posts"><div class="post"></div><div class="post"></div></div></div>`;
     (s.adj||[]).forEach(a=>{
-      const rampDests = [a.code].concat((a.extraDests||[]).filter(Boolean)).join('<br>');
+      const rampDests = [a.code].concat((a.extraDests||[]).filter(Boolean).map(applyDestMarkup)).join('<br>');
       clusterHtml += `<div style="display:flex;flex-direction:column;align-items:center">${boardHtml(a.code, rampDests, null, null)}<div class="sign-posts"><div class="post"></div><div class="post"></div></div></div>`;
     });
     clusterHtml += `</div>`;
@@ -1579,7 +1588,8 @@ function simStartPhaseFor(idx){
   if(idx<=0) return 0;
   const prevS = simFindStopAt(idx-1);
   const curS = simFindStopAt(idx);
-  if(prevS.stopType==='ausfahrt' && prevS.combineNext && curS.stopType==='ausfahrt'){
+  const combinable = t => t==='ausfahrt' || t==='kreuz';
+  if(combinable(prevS.stopType) && prevS.combineNext && combinable(curS.stopType)){
     const list = simVorwegweiserList(curS);
     let skip = 0;
     while(skip < list.length && list[skip].style==='far') skip++;
@@ -1663,8 +1673,9 @@ function simRenderStep(){
       </div>`;
     }
     const board = buildFarBoard1000(s, cls, pInfo.dist);
-    const nextStopFar = s.stopType==='ausfahrt' && s.combineNext ? simState.steps[simState.realIdxList[pos+1]] : null;
-    if(nextStopFar && nextStopFar.stopType==='ausfahrt'){
+    const combinableFar = t => t==='ausfahrt' || t==='kreuz';
+    const nextStopFar = combinableFar(s.stopType) && s.combineNext ? simState.steps[simState.realIdxList[pos+1]] : null;
+    if(nextStopFar && combinableFar(nextStopFar.stopType)){
       const nextRouteFar = nextStopFar.routeOverride || route.name;
       const clsNextFar = badgeClassLocal(nextRouteFar);
       const nextFarEntry = simVorwegweiserList(nextStopFar).find(p=>p.style==='far') || simVorwegweiserList(nextStopFar)[0];
@@ -1719,7 +1730,10 @@ function simRenderStep(){
     const destLines = simDestLines(s).join('<br>');
     const geradeausLines = simGeradeausDests(pos).join('<br>');
     const board = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:210px;max-width:280px">
-        <div style="font-size:.72rem;opacity:.85;text-transform:uppercase;letter-spacing:.04em">Nächste Ausfahrt</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem">
+          <div style="font-size:.72rem;opacity:.85;text-transform:uppercase;letter-spacing:.04em">Nächste Ausfahrt</div>
+          <div>${roadShieldHtml(displayRoute)}</div>
+        </div>
         <div style="display:flex;align-items:flex-end;gap:.6rem;margin-top:.3rem">
           <div style="display:flex;flex-direction:column;align-items:center">
             <div style="font-size:.66rem;opacity:.9;text-align:center;margin-bottom:.2rem">${geradeausLines}</div>
@@ -1924,6 +1938,32 @@ function simRenderStep(){
       clusterHtml += simPostsWrap(boardR);
     });
     clusterHtml += `</div>`;
+
+  } else if(s.stopType==='tourist'){
+    // ── Touristischer Hinweis: braune Tafel (Zeichen 386) mit optionalem Sinnbild + Name ──
+    phaseLabel = 'Touristischer Hinweis';
+    const touristIcon = s.signKey && SIGNS[s.signKey];
+    const boardT = `<div style="background:#6b4423;color:#fff;border:3px solid #fff;outline:2px solid #6b4423;border-radius:3px;padding:.6rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:150px;max-width:260px;font-weight:700">
+        ${touristIcon?`<div class="custom-svg" style="width:42px;height:42px">${touristIcon}</div>`:''}
+        <div style="text-align:center">${applyDestMarkup(s.name||'Touristisches Ziel')}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardT)}</div>`;
+
+  } else if(s.stopType==='autohof'){
+    // ── Autohof-Hinweis: wie die 1000m-Ausfahrtankündigung, aber mit "Autohof" statt Zielname und Nummer der NÄCHSTEN Ausfahrt ──
+    phaseLabel = 'Autohof-Hinweis';
+    const iconAH = SIGNS['Icon1000AS'];
+    let nextAsNum = '';
+    for(let p=pos+1; p<simState.realIdxList.length; p++){
+      const st = simFindStopAt(p);
+      if(st.stopType==='ausfahrt' && st.num){ nextAsNum = st.num; break; }
+    }
+    const boardAH = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
+        <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${iconAH}</div>
+        ${nextAsNum?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed',sans-serif">${nextAsNum}</span></div>`:''}
+        <div class="dest-block" style="text-align:center">Autohof${s.name?'<br>'+applyDestMarkup(s.name):''}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardAH)}</div>`;
 
   } else {
     // ── Kreuz (0m) oder Nicht-Ausfahrt-Typen (Raststätte/Tunnel/Brücke/Grenze/Sonstiges): einfaches Schild ──
