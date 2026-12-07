@@ -22,12 +22,12 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;user-select
 body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;background:var(--bg);color:var(--text);font-size:14.5px;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
 #editorMode{flex-direction:column;flex:1;min-height:0;}
 #simulatorMode{min-height:0;}
-.mono{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;letter-spacing:.02em;}
+.mono{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;letter-spacing:.02em;}
 
 /* ══ TOPBAR ══ */
 .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
-.topbar .logo{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:700;color:var(--a-green);font-size:1rem;letter-spacing:.03em;}
-.topbar select, .topbar input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.85rem;padding:.35rem .55rem;border-radius:5px;}
+.topbar .logo{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;color:var(--a-green);font-size:1rem;letter-spacing:.03em;}
+.topbar select, .topbar input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.85rem;padding:.35rem .55rem;border-radius:5px;}
 .btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:.82rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:500;transition:background .15s;}
 .btn:hover{background:var(--bg4);}
 .btn.primary{background:var(--a-green);border-color:#065c2c;color:#fff;font-weight:600;}
@@ -42,22 +42,22 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 /* ══ LAYOUT ══ */
 .editor-layout{flex:1;display:grid;grid-template-columns:230px 260px 1fr;min-height:0;}
 .col{background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;min-height:0;}
-.col-header{padding:.7rem .8rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;position:sticky;top:0;background:var(--bg2);z-index:5;}
+.col-header{padding:.7rem .8rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;position:sticky;top:0;background:var(--bg2);z-index:5;}
 
 .route-item{padding:.6rem .8rem;border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.4rem;}
 .route-item:hover{background:var(--bg3);}
 .route-item.active{background:var(--bg4);border-left:3px solid var(--accent);}
 .route-item .rname{font-weight:600;font-size:.86rem;}
-.route-item .rmeta{font-size:.68rem;color:var(--muted);font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;}
+.route-item .rmeta{font-size:.68rem;color:var(--muted);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .route-item .del-x{opacity:.4;font-size:.75rem;padding:2px 5px;}
 .route-item .del-x:hover{opacity:1;color:#c23030;}
 
 .step-item{padding:.5rem .7rem;border-bottom:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:.5rem;}
 .step-item:hover{background:var(--bg3);}
 .step-item.active{background:var(--bg4);border-left:3px solid var(--accent);}
-.step-item .snum{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.7rem;color:var(--dim);width:22px;flex-shrink:0;}
+.step-item .snum{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.7rem;color:var(--dim);width:22px;flex-shrink:0;}
 .step-item .sname{font-size:.8rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.step-item .stype-badge{font-size:.6rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--bg4);color:var(--muted);flex-shrink:0;}
+.step-item .stype-badge{font-size:.6rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--bg4);color:var(--muted);flex-shrink:0;}
 .step-item .sarrows{display:flex;flex-direction:column;gap:1px;flex-shrink:0;}
 .step-item .sarrows button{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.65rem;padding:0 3px;}
 .step-item .sarrows button:hover{color:var(--accent);}
@@ -65,7 +65,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 /* -- editor form -- */
 .form-panel{overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;min-height:0;}
 .field{display:flex;flex-direction:column;gap:.25rem;}
-.field label{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
+.field label{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
 .field input, .field textarea, .field select{
   background:var(--bg3);border:1px solid var(--border2);color:var(--text);
   padding:.45rem .6rem;border-radius:5px;font-family:'Barlow',sans-serif;font-size:.86rem;
@@ -82,15 +82,15 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .adj-row{display:flex;gap:.4rem;align-items:center;}
 .adj-row input{flex:1;}
 .adj-list{display:flex;flex-direction:column;gap:.4rem;}
-.adj-tag{display:flex;align-items:center;gap:.4rem;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:.3rem .5rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.82rem;}
+.adj-tag{display:flex;align-items:center;gap:.4rem;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:.3rem .5rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.82rem;}
 .adj-tag button{margin-left:auto;background:none;border:none;color:var(--dim);cursor:pointer;}
 .adj-tag button:hover{color:#c23030;}
 
-.section-label{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.2rem;}
+.section-label{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.2rem;}
 
 /* -- preview -- */
 .preview-col{display:flex;flex-direction:column;overflow-y:auto;background:var(--bg3);min-height:0;}
-.preview-head{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;}
+.preview-head{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;}
 .preview-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.2rem;gap:1rem;}
 
 .scene{width:100%;max-width:640px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%, var(--sky-bot) 100%);aspect-ratio:21/9;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:background .4s ease;}
@@ -118,22 +118,22 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single.o .custom-svg svg path[fill="#fff"],.sign-board-single.o .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.o .custom-svg svg path[fill="#ffffff"],.sign-board-single.o .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
 .sign-board-single.w{background:#ffffff;color:#1b2430;border-color:#1b2430;}
 .sign-board-single.w .custom-svg svg path[fill="#fff"],.sign-board-single.w .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.w .custom-svg svg path[fill="#ffffff"],.sign-board-single.w .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
-.sign-board-single .route-no{font-size:1.35rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;}
+.sign-board-single .route-no{font-size:1.35rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .sign-board-single .dest-block{font-size:.82rem;font-weight:500;margin-top:.35rem;font-family:'Barlow',sans-serif;}
 .sign-board-single .custom-svg{width:150px;height:130px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
 .sign-posts{display:flex;gap:46px;margin-top:-2px;}
 .sign-posts .post{width:6px;height:52px;background:linear-gradient(90deg,#888,#bbb,#888);}
-.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:.95rem;padding:.18rem .45rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;z-index:2;}
+.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:.95rem;padding:.18rem .45rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;z-index:2;}
 .signboard{background:var(--a-green);border:3px solid #fff;border-radius:4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem .6rem;text-align:center;font-weight:700;line-height:1.28;position:relative;}
 .signboard.s{background:var(--s-blue);}
-.signboard .route-no{font-size:1.1rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;}
+.signboard .route-no{font-size:1.1rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .signboard .dest-line{font-size:.78rem;font-weight:500;margin-top:.15rem;font-family:'Barlow',sans-serif;}
 .signboard .custom-svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;}
 .signboard .custom-svg svg{max-width:100%;max-height:100%;}
 
 .preview-narrative{width:100%;max-width:640px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.92rem;line-height:1.6;color:var(--text);}
-.preview-meta{display:flex;gap:1rem;flex-wrap:wrap;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);}
+.preview-meta{display:flex;gap:1rem;flex-wrap:wrap;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);}
 
 /* ══ SIGN PICKER MODAL ══ */
 .modal-overlay{position:fixed;inset:0;background:rgba(20,28,40,.45);display:none;align-items:center;justify-content:center;z-index:1000;}
@@ -148,7 +148,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-card:hover{border-color:var(--accent);}
 .sign-card .thumb{width:100%;height:60px;display:flex;align-items:center;justify-content:center;}
 .sign-card .thumb svg{max-width:100%;max-height:100%;}
-.sign-card .fname{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.65rem;color:var(--muted);text-align:center;word-break:break-word;line-height:1.25;}
+.sign-card .fname{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.65rem;color:var(--muted);text-align:center;word-break:break-word;line-height:1.25;}
 
 .symbol-font{font-family:'Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .inline-sign-icon{position:relative;}
@@ -304,6 +304,7 @@ const STOP_TYPES = {
   bruecke:    { label: 'Brücke',                      prefix: '' },
   grenze:     { label: 'Grenzübergang',               prefix: '' },
   tourist:    { label: 'Touristischer Hinweis',        prefix: '' },
+  kilometertafel: { label: 'Kilometertafel',           prefix: '' },
   autohof:    { label: 'Autohof-Hinweis',              prefix: '' },
   sonstiges:  { label: 'Sonstiges',                   prefix: '' }
 };
@@ -446,6 +447,23 @@ function toggleRouteShowInSim(k, checked){
   PROJECT.routes[k].showInSim = checked;
 }
 
+async function deleteDirection(dir){
+  const route = PROJECT.routes[activeRouteKey];
+  if(!route) return;
+  const arrKey = dir==='A' ? 'stepsA' : 'stepsB';
+  const count = (route[arrKey]||[]).filter(s=>s.type==='stop').length;
+  if(!await uiConfirm(`Wirklich ALLE ${count} Steps der Richtung ${dir} von ${route.name} löschen? Das kann nicht rückgängig gemacht werden.`)) return;
+  const pw = await uiPrompt('Zur Bestätigung: Passwort eingeben', '');
+  if(pw === null) return;
+  if(pw !== EDITOR_PASSWORD){
+    await uiAlert('Falsches Passwort. Richtung wurde nicht gelöscht.');
+    return;
+  }
+  route[arrKey] = [];
+  activeStepIdx = 0;
+  renderAll();
+}
+
 async function addRoute(){
   const name = await uiPrompt('Name der neuen Autobahn (z.B. A99):', 'A' + (Object.keys(PROJECT.routes).length+1));
   if(!name) return;
@@ -574,6 +592,13 @@ function renderForm(){
         ${field('Richtung A (z.B. Nord/West)', `<input value="${route.dirA||''}" placeholder="Nord/West" oninput="updateRouteMeta('dirA', this.value)">`)}
         ${field('Richtung B (z.B. Süd/Ost)', `<input value="${route.dirB||''}" placeholder="Süd/Ost" oninput="updateRouteMeta('dirB', this.value)">`)}
       </div>
+      <details style="margin-top:.5rem">
+        <summary style="cursor:pointer;font-size:.8rem;color:var(--muted)">Gefahrenzone (Richtung löschen)</summary>
+        <div class="field-row2" style="margin-top:.4rem">
+          <button class="btn small danger" onclick="deleteDirection('A')">Richtung A komplett löschen</button>
+          <button class="btn small danger" onclick="deleteDirection('B')">Richtung B komplett löschen</button>
+        </div>
+      </details>
     </div>
   `;
 
@@ -670,11 +695,29 @@ function renderForm(){
       </select>`) : ''}
 
     ${s.stopType!=='wegweiser' ? `<div class="field">
-      <label>Weitere Ziele (max. 3, zusätzlich zum Namen)</label>
+      <label>Weitere Ziele (max. 3, zusätzlich zum Namen)${(()=>{
+        const dr = s.routeOverride || route.name;
+        const parts = String(dr).split('/').map(p=>p.trim()).filter(Boolean);
+        return (s.stopType==='ausfahrt' && parts.length>1) ? ` — für ${parts[0]}` : '';
+      })()}</label>
       <input value="${(s.extraDests&&s.extraDests[0])||''}" placeholder="Ziel 2" oninput="updateExtraDest(0, this.value)" style="margin-bottom:.3rem">
       <input value="${(s.extraDests&&s.extraDests[1])||''}" placeholder="Ziel 3" oninput="updateExtraDest(1, this.value)" style="margin-bottom:.3rem">
       <input value="${(s.extraDests&&s.extraDests[2])||''}" placeholder="Ziel 4" oninput="updateExtraDest(2, this.value)">
     </div>` : ''}
+
+    ${(()=>{
+      if(s.stopType!=='ausfahrt') return '';
+      const dr = s.routeOverride || route.name;
+      const parts = String(dr).split('/').map(p=>p.trim()).filter(Boolean);
+      if(parts.length<2) return '';
+      return `<div class="field">
+        <label>Ziele für ${parts[1]} (alle 4, geteilte Trasse)</label>
+        <input value="${(s.extraDests2&&s.extraDests2[0])||''}" placeholder="Ziel 1" oninput="updateExtraDest2(0, this.value)" style="margin-bottom:.3rem">
+        <input value="${(s.extraDests2&&s.extraDests2[1])||''}" placeholder="Ziel 2" oninput="updateExtraDest2(1, this.value)" style="margin-bottom:.3rem">
+        <input value="${(s.extraDests2&&s.extraDests2[2])||''}" placeholder="Ziel 3" oninput="updateExtraDest2(2, this.value)" style="margin-bottom:.3rem">
+        <input value="${(s.extraDests2&&s.extraDests2[3])||''}" placeholder="Ziel 4" oninput="updateExtraDest2(3, this.value)">
+      </div>`;
+    })()}
 
     <div class="field">
       <label>Schild</label>
@@ -689,14 +732,15 @@ function renderForm(){
       <label>Ziele mit Richtung (max. 4, je eins übereinander)</label>
       <div class="wegweiser-list" id="wegweiserList"></div>
       ${(s.wegweiserEntries||[]).length < 4 ? `<button class="btn small" style="margin-top:.4rem" onclick="addWegweiserEntry()">+ Ziel hinzufügen</button>` : ''}
-    </div>` : `<div class="field">
+    </div>` : (['kreuz','kreuzung','kreisverkehr','ausfahrt'].includes(s.stopType) ? `<div class="field">
       <label>${s.stopType==='kreisverkehr' ? 'Ausfahrten des Kreisverkehrs' : (s.stopType==='kreuzung' ? 'Kreuzende Straßen' : 'Angrenzende Routen')}</label>
       <div class="adj-list" id="adjList"></div>
       <div class="adj-row" style="margin-top:.4rem">
         <input type="text" id="newAdjInput" placeholder="${s.stopType==='kreisverkehr'||s.stopType==='kreuzung' ? 'z.B. L7 oder Straßenname' : 'z.B. A82'}" onkeydown="if(event.key==='Enter')addAdj()">
         <button class="btn small" onclick="addAdj()">+ Hinzufügen</button>
       </div>
-    </div>`}
+      ${s.stopType==='ausfahrt' ? `<div style="font-size:.74rem;color:var(--dim);margin-top:.3rem">Wird auf dem Ausfahrtschild zusätzlich als road-shield mit Zielen angezeigt (z.B. Anschluss an eine Bundesstraße).</div>` : ''}
+    </div>` : '')}
 
     <button class="btn small" onclick="duplicateStep(${activeStepIdx})">Step duplizieren</button>
     <button class="btn danger small" onclick="deleteStep(${activeStepIdx})">Step löschen</button>
@@ -747,6 +791,13 @@ function updateExtraDest(i, val){
   const s = curSteps(route)[activeStepIdx];
   s.extraDests = s.extraDests || ['','',''];
   s.extraDests[i] = val;
+  renderPreview();
+}
+function updateExtraDest2(i, val){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.extraDests2 = s.extraDests2 || ['','','',''];
+  s.extraDests2[i] = val;
   renderPreview();
 }
 
@@ -1155,10 +1206,10 @@ html,body{height:100%;}
 input,textarea,select{-webkit-user-select:text;-moz-user-select:text;user-select:text;}
 body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;background:var(--panel-bg);color:var(--ink);display:flex;flex-direction:column;min-height:100vh;}
 .topbar{background:#fff;border-bottom:1px solid var(--border);padding:.6rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
-.topbar-logo{font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:700;font-size:1rem;color:var(--a-green);}
-.topbar .dirbtn{background:#fff;border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.8rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;}
+.topbar-logo{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;font-size:1rem;color:var(--a-green);}
+.topbar .dirbtn{background:#fff;border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.8rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;}
 .topbar .dirbtn.active{background:var(--a-green);border-color:var(--a-green-d);color:#fff;}
-.topbar .gobtn{background:var(--a-green);color:#fff;border:none;font-weight:600;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-size:.85rem;padding:.42rem 1.1rem;border-radius:5px;cursor:pointer;}
+.topbar .gobtn{background:var(--a-green);color:#fff;border:none;font-weight:600;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.85rem;padding:.42rem 1.1rem;border-radius:5px;cursor:pointer;}
 .sim-wrap{flex:1;display:flex;flex-direction:column;align-items:center;}
 .scene{width:100%;max-width:780px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);aspect-ratio:21/9;min-height:260px;}
 .sign-cluster{position:absolute;bottom:6%;right:5%;display:flex;flex-direction:column;align-items:center;}
@@ -1173,20 +1224,20 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single.w .custom-svg svg path[fill="#fff"],.sign-board-single.w .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.w .custom-svg svg path[fill="#ffffff"],.sign-board-single.w .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
 .sign-board-single.switchable{cursor:pointer;transition:transform .12s;}
 .sign-board-single.switchable:hover{transform:translateY(-3px) scale(1.03);}
-.sign-board-single .route-no{font-size:1.4rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;}
+.sign-board-single .route-no{font-size:1.4rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .sign-board-single .dest-block{font-size:.86rem;font-weight:500;margin-top:.35rem;}
 .sign-board-single .custom-svg{width:160px;height:140px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
 .sign-posts{display:flex;gap:50px;margin-top:-2px;}
 .sign-posts .post{width:6px;height:56px;background:linear-gradient(90deg,#888,#bbb,#888);}
-.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:1rem;padding:.18rem .48rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;z-index:2;}
+.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:1rem;padding:.18rem .48rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;z-index:2;}
 .signboard{background:var(--a-green);border:3px solid #fff;border-radius:4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem .6rem;text-align:center;font-weight:700;line-height:1.28;position:relative;}
 .signboard.s{background:var(--s-blue);}
 .info-panel{width:100%;max-width:780px;background:#fff;border-bottom:1px solid var(--border);}
 .change-route-row{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.2rem .3rem;font-size:.95rem;flex-wrap:wrap;}
-.change-route-pill{border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:.25rem .8rem;font-size:.9rem;background:#fff;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;}
+.change-route-pill{border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:.25rem .8rem;font-size:.9rem;background:#fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;}
 .narrative{padding:1rem 1.6rem 0;max-width:680px;margin:0 auto;font-size:1.05rem;line-height:1.65;}
-.meta-row{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem 1.2rem 0;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;font-size:.8rem;color:var(--muted);}
+.meta-row{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem 1.2rem 0;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.8rem;color:var(--muted);}
 .controls{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;padding:1.4rem 1.2rem 2rem;}
 .continue-btn{border:none;color:#fff;background:var(--accent);font-family:'Barlow',sans-serif;font-style:italic;font-weight:700;font-size:1.05rem;padding:.75rem 2.4rem;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;}
 .continue-btn:hover{filter:brightness(1.1);box-shadow:0 5px 14px rgba(0,0,0,.24);transform:translateY(-1px);}
@@ -1633,7 +1684,25 @@ function applyDestMarkup(text){
   return `<span style="color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c0392b">${base}</span><span style="color:#c0392b;font-weight:800;margin-left:.25em">✕</span>`;
 }
 function simDestLines(s){
-  return [s.name].concat((s.extraDests||[]).filter(Boolean)).map(applyDestMarkup);
+  const displayRouteD = s.routeOverride || (simState.route ? simState.route.name : '');
+  const routeParts = String(displayRouteD).split('/').map(p=>p.trim()).filter(Boolean);
+  let lines;
+  if(s.stopType==='ausfahrt' && routeParts.length>1){
+    // ── AS mit 2 Nummern (geteilte Trasse, z.B. A2/A10): jede Nummer bekommt ihre eigenen, vollständigen Ziele ──
+    const group1 = [s.name].concat((s.extraDests||[]).filter(Boolean)).map(applyDestMarkup);
+    lines = [roadShieldSingle(routeParts[0]) + ' ' + group1.join(', ')];
+    const group2 = (s.extraDests2||[]).filter(Boolean).map(applyDestMarkup);
+    if(group2.length) lines.push(roadShieldSingle(routeParts[1]) + ' ' + group2.join(', '));
+  } else {
+    lines = [s.name].concat((s.extraDests||[]).filter(Boolean)).map(applyDestMarkup);
+  }
+  if(s.stopType==='ausfahrt' && (s.adj||[]).length){
+    s.adj.forEach(a=>{
+      const destsA = (a.extraDests||[]).filter(Boolean).map(applyDestMarkup);
+      lines.push(roadShieldHtml(a.code) + (destsA.length ? ' '+destsA.join(', ') : ''));
+    });
+  }
+  return lines;
 }
 function simGeradeausDests(pos){
   for(let p=pos+1;p<simState.realIdxList.length;p++){
@@ -1853,7 +1922,7 @@ function simRenderStep(){
         return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${SIGNS['Tempolimit'+val]}</div>`;
       }
       const label = val ? val : '';
-      return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:700;font-size:1.1rem;color:#1b2430">${label}</div>`;
+      return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;font-size:1.1rem;color:#1b2430">${label}</div>`;
     }
     function vbaBBoard(val, infoText){
       if(val==='Achtung'){
@@ -1938,6 +2007,16 @@ function simRenderStep(){
       clusterHtml += simPostsWrap(boardR);
     });
     clusterHtml += `</div>`;
+
+  } else if(s.stopType==='kilometertafel'){
+    // ── Kilometertafel: kleine weiße Tafel mit der Kilometrierung ──
+    phaseLabel = 'Kilometertafel';
+    const kmVal = (s.km!=='' && s.km!=null) ? s.km : '?';
+    const boardKm = `<div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:2px;padding:.3rem .6rem;display:flex;flex-direction:column;align-items:center;min-width:70px;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700">
+        <div style="font-size:.6rem;opacity:.75">km</div>
+        <div style="font-size:1.15rem;line-height:1">${kmVal}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardKm)}</div>`;
 
   } else if(s.stopType==='tourist'){
     // ── Touristischer Hinweis: braune Tafel (Zeichen 386) mit optionalem Sinnbild + Name ──
@@ -2138,9 +2217,9 @@ document.getElementById('simSceneWrap').innerHTML = `
       Standortcode ein (z.B. <span class="mono" style="color:var(--text)">A5-A-1</span>), um sofort an diese Stelle zu springen.
     </p>
     <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
-      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Route wählen</span>
-      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Richtung wählen</span>
-      <span style="background:var(--a-green);color:#fff;font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Starten →</span>
+      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Route wählen</span>
+      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Richtung wählen</span>
+      <span style="background:var(--a-green);color:#fff;font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Starten →</span>
     </div>
   </div>`;
 simTryLoadFromUrl(); // überschreibt den Platzhalter, falls die URL einen gültigen Step adressiert (z.B. ?A1-B-80)
