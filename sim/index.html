@@ -22,12 +22,12 @@ input,textarea,select{-webkit-user-select:text;-moz-user-select:text;user-select
 body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;background:var(--bg);color:var(--text);font-size:14.5px;display:flex;flex-direction:column;height:100vh;overflow:hidden;}
 #editorMode{flex-direction:column;flex:1;min-height:0;}
 #simulatorMode{min-height:0;}
-.mono{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;letter-spacing:.02em;}
+.mono{font-family:'Barlow Condensed',sans-serif;font-weight:600;letter-spacing:.02em;}
 
 /* ══ TOPBAR ══ */
 .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
-.topbar .logo{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;color:var(--a-green);font-size:1rem;letter-spacing:.03em;}
-.topbar select, .topbar input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.85rem;padding:.35rem .55rem;border-radius:5px;}
+.topbar .logo{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--a-green);font-size:1rem;letter-spacing:.03em;}
+.topbar select, .topbar input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.85rem;padding:.35rem .55rem;border-radius:5px;}
 .btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:.82rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:500;transition:background .15s;}
 .btn:hover{background:var(--bg4);}
 .btn.primary{background:var(--a-green);border-color:#065c2c;color:#fff;font-weight:600;}
@@ -42,22 +42,22 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 /* ══ LAYOUT ══ */
 .editor-layout{flex:1;display:grid;grid-template-columns:230px 260px 1fr;min-height:0;}
 .col{background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;display:flex;flex-direction:column;min-height:0;}
-.col-header{padding:.7rem .8rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;position:sticky;top:0;background:var(--bg2);z-index:5;}
+.col-header{padding:.7rem .8rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;position:sticky;top:0;background:var(--bg2);z-index:5;}
 
 .route-item{padding:.6rem .8rem;border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:.4rem;}
 .route-item:hover{background:var(--bg3);}
 .route-item.active{background:var(--bg4);border-left:3px solid var(--accent);}
 .route-item .rname{font-weight:600;font-size:.86rem;}
-.route-item .rmeta{font-size:.68rem;color:var(--muted);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
+.route-item .rmeta{font-size:.68rem;color:var(--muted);font-family:'Barlow Condensed',sans-serif;}
 .route-item .del-x{opacity:.4;font-size:.75rem;padding:2px 5px;}
 .route-item .del-x:hover{opacity:1;color:#c23030;}
 
 .step-item{padding:.5rem .7rem;border-bottom:1px solid var(--border);cursor:pointer;display:flex;align-items:center;gap:.5rem;}
 .step-item:hover{background:var(--bg3);}
 .step-item.active{background:var(--bg4);border-left:3px solid var(--accent);}
-.step-item .snum{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.7rem;color:var(--dim);width:22px;flex-shrink:0;}
+.step-item .snum{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.7rem;color:var(--dim);width:22px;flex-shrink:0;}
 .step-item .sname{font-size:.8rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.step-item .stype-badge{font-size:.6rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--bg4);color:var(--muted);flex-shrink:0;}
+.step-item .stype-badge{font-size:.6rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;padding:1px 5px;border-radius:3px;background:var(--bg4);color:var(--muted);flex-shrink:0;}
 .step-item .sarrows{display:flex;flex-direction:column;gap:1px;flex-shrink:0;}
 .step-item .sarrows button{background:none;border:none;color:var(--dim);cursor:pointer;font-size:.65rem;padding:0 3px;}
 .step-item .sarrows button:hover{color:var(--accent);}
@@ -65,7 +65,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 /* -- editor form -- */
 .form-panel{overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.8rem;min-height:0;}
 .field{display:flex;flex-direction:column;gap:.25rem;}
-.field label{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
+.field label{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
 .field input, .field textarea, .field select{
   background:var(--bg3);border:1px solid var(--border2);color:var(--text);
   padding:.45rem .6rem;border-radius:5px;font-family:'Barlow',sans-serif;font-size:.86rem;
@@ -82,15 +82,15 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .adj-row{display:flex;gap:.4rem;align-items:center;}
 .adj-row input{flex:1;}
 .adj-list{display:flex;flex-direction:column;gap:.4rem;}
-.adj-tag{display:flex;align-items:center;gap:.4rem;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:.3rem .5rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.82rem;}
+.adj-tag{display:flex;align-items:center;gap:.4rem;background:var(--bg3);border:1px solid var(--border2);border-radius:5px;padding:.3rem .5rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.82rem;}
 .adj-tag button{margin-left:auto;background:none;border:none;color:var(--dim);cursor:pointer;}
 .adj-tag button:hover{color:#c23030;}
 
-.section-label{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.2rem;}
+.section-label{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--border);padding-bottom:.4rem;margin-bottom:.2rem;}
 
 /* -- preview -- */
 .preview-col{display:flex;flex-direction:column;overflow-y:auto;background:var(--bg3);min-height:0;}
-.preview-head{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;}
+.preview-head{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;}
 .preview-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.2rem;gap:1rem;}
 
 .scene{width:100%;max-width:640px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%, var(--sky-bot) 100%);aspect-ratio:21/9;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:background .4s ease;}
@@ -118,22 +118,22 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single.o .custom-svg svg path[fill="#fff"],.sign-board-single.o .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.o .custom-svg svg path[fill="#ffffff"],.sign-board-single.o .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
 .sign-board-single.w{background:#ffffff;color:#1b2430;border-color:#1b2430;}
 .sign-board-single.w .custom-svg svg path[fill="#fff"],.sign-board-single.w .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.w .custom-svg svg path[fill="#ffffff"],.sign-board-single.w .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
-.sign-board-single .route-no{font-size:1.35rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
+.sign-board-single .route-no{font-size:1.35rem;font-family:'Barlow Condensed',sans-serif;}
 .sign-board-single .dest-block{font-size:.82rem;font-weight:500;margin-top:.35rem;font-family:'Barlow',sans-serif;}
 .sign-board-single .custom-svg{width:150px;height:130px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
 .sign-posts{display:flex;gap:46px;margin-top:-2px;}
 .sign-posts .post{width:6px;height:52px;background:linear-gradient(90deg,#888,#bbb,#888);}
-.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:.95rem;padding:.18rem .45rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;z-index:2;}
+.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:.95rem;padding:.18rem .45rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed',sans-serif;z-index:2;}
 .signboard{background:var(--a-green);border:3px solid #fff;border-radius:4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem .6rem;text-align:center;font-weight:700;line-height:1.28;position:relative;}
 .signboard.s{background:var(--s-blue);}
-.signboard .route-no{font-size:1.1rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
+.signboard .route-no{font-size:1.1rem;font-family:'Barlow Condensed',sans-serif;}
 .signboard .dest-line{font-size:.78rem;font-weight:500;margin-top:.15rem;font-family:'Barlow',sans-serif;}
 .signboard .custom-svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;}
 .signboard .custom-svg svg{max-width:100%;max-height:100%;}
 
 .preview-narrative{width:100%;max-width:640px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.92rem;line-height:1.6;color:var(--text);}
-.preview-meta{display:flex;gap:1rem;flex-wrap:wrap;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);}
+.preview-meta{display:flex;gap:1rem;flex-wrap:wrap;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);}
 
 /* ══ SIGN PICKER MODAL ══ */
 .modal-overlay{position:fixed;inset:0;background:rgba(20,28,40,.45);display:none;align-items:center;justify-content:center;z-index:1000;}
@@ -148,7 +148,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-card:hover{border-color:var(--accent);}
 .sign-card .thumb{width:100%;height:60px;display:flex;align-items:center;justify-content:center;}
 .sign-card .thumb svg{max-width:100%;max-height:100%;}
-.sign-card .fname{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.65rem;color:var(--muted);text-align:center;word-break:break-word;line-height:1.25;}
+.sign-card .fname{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.65rem;color:var(--muted);text-align:center;word-break:break-word;line-height:1.25;}
 
 .symbol-font{font-family:'Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .inline-sign-icon{position:relative;}
@@ -197,6 +197,8 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
   .sign-card .thumb{height:48px;}
 }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 <body>
 
@@ -258,6 +260,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
     <button class="btn" onclick="simShowLocationCode()">📍 Standortcode zeigen</button>
     <button class="nightbtn" id="simNightBtn" onclick="simToggleNight()">🌙 Nachtmodus</button>
     <button class="btn" onclick="simCopyLink()" id="simLinkBtn">🔗 Link kopieren</button>
+    <button class="btn" onclick="simExportRoutePdf()" id="simExportBtn">📄 Route als PDF</button>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;overflow-y:auto;background:var(--bg3);">
     <div id="simSceneWrap" style="width:100%;max-width:780px;padding:1.2rem;"></div>
@@ -721,10 +724,19 @@ function renderForm(){
 
     <div class="field">
       <label>Schild</label>
-      <div class="sign-picker-btn" onclick="openSignPicker()">
+      <div class="sign-picker-btn" onclick="openSignPicker('signKey')">
         ${signPreview}<span class="lbl">${s.signKey || 'Schild wählen…'}</span>
       </div>
+      ${s.signKey ? `<button class="btn small" style="margin-top:.3rem" onclick="updateStep('signKey',''); renderForm();">Schild entfernen</button>` : ''}
     </div>
+
+    ${s.stopType==='schild' ? `<div class="field">
+      <label>Zweites Schild (optional, wird darüber gestapelt)</label>
+      <div class="sign-picker-btn" onclick="openSignPicker('signKey2')">
+        ${s.signKey2 && SIGNS[s.signKey2] ? `<div class="mini-svg">${SIGNS[s.signKey2]}</div>` : '<div class="mini-svg" style="color:var(--dim);font-size:1.3rem">🪧</div>'}<span class="lbl">${s.signKey2 || 'Schild wählen…'}</span>
+      </div>
+      ${s.signKey2 ? `<button class="btn small" style="margin-top:.3rem" onclick="updateStep('signKey2',''); renderForm();">Zweites Schild entfernen</button>` : ''}
+    </div>` : ''}
 
     ${field('Beschreibungstext (erscheint unter dem Schild)', `<textarea oninput="updateStep('customText', this.value)" placeholder="Wird sonst automatisch generiert…">${s.customText||''}</textarea>`)}
 
@@ -732,6 +744,10 @@ function renderForm(){
       <label>Ziele mit Richtung (max. 4, je eins übereinander)</label>
       <div class="wegweiser-list" id="wegweiserList"></div>
       ${(s.wegweiserEntries||[]).length < 4 ? `<button class="btn small" style="margin-top:.4rem" onclick="addWegweiserEntry()">+ Ziel hinzufügen</button>` : ''}
+    </div>` : (s.stopType==='kilometertafel' ? `<div class="field">
+      <label>Orte mit Kilometrierung (max. 5)</label>
+      <div class="wegweiser-list" id="kmList"></div>
+      ${(s.kmEntries||[]).length < 5 ? `<button class="btn small" style="margin-top:.4rem" onclick="addKmEntry()">+ Ort hinzufügen</button>` : ''}
     </div>` : (['kreuz','kreuzung','kreisverkehr','ausfahrt'].includes(s.stopType) ? `<div class="field">
       <label>${s.stopType==='kreisverkehr' ? 'Ausfahrten des Kreisverkehrs' : (s.stopType==='kreuzung' ? 'Kreuzende Straßen' : 'Angrenzende Routen')}</label>
       <div class="adj-list" id="adjList"></div>
@@ -740,7 +756,7 @@ function renderForm(){
         <button class="btn small" onclick="addAdj()">+ Hinzufügen</button>
       </div>
       ${s.stopType==='ausfahrt' ? `<div style="font-size:.74rem;color:var(--dim);margin-top:.3rem">Wird auf dem Ausfahrtschild zusätzlich als road-shield mit Zielen angezeigt (z.B. Anschluss an eine Bundesstraße).</div>` : ''}
-    </div>` : '')}
+    </div>` : ''))}
 
     <button class="btn small" onclick="duplicateStep(${activeStepIdx})">Step duplizieren</button>
     <button class="btn danger small" onclick="deleteStep(${activeStepIdx})">Step löschen</button>
@@ -749,6 +765,7 @@ function renderForm(){
   panel.innerHTML = html;
   renderAdjList();
   if(s.stopType==='wegweiser') renderWegweiserList();
+  if(s.stopType==='kilometertafel') renderKmList();
 }
 
 function stepTypeSwitcher(s){
@@ -880,6 +897,43 @@ function updateWegweiserEntry(i, field, val){
   renderPreview();
 }
 
+function renderKmList(){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  const el = document.getElementById('kmList');
+  if(!el) return;
+  s.kmEntries = s.kmEntries || [];
+  el.innerHTML = s.kmEntries.map((e,i)=>`
+    <div class="wegweiser-row">
+      <input type="text" value="${(e.ort||'').replace(/"/g,'&quot;')}" placeholder="Ort" oninput="updateKmEntry(${i},'ort',this.value)">
+      <input type="text" value="${e.km!=null?e.km:''}" placeholder="km" style="width:60px;flex:none" oninput="updateKmEntry(${i},'km',this.value)">
+      <button class="btn small danger" onclick="removeKmEntry(${i})">✕</button>
+    </div>
+  `).join('') || '<div style="color:var(--dim);font-size:.76rem">keine Orte</div>';
+}
+function addKmEntry(){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.kmEntries = s.kmEntries || [];
+  if(s.kmEntries.length >= 5) return;
+  s.kmEntries.push({ ort:'', km:'' });
+  renderForm();
+  renderPreview();
+}
+function removeKmEntry(i){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.kmEntries.splice(i,1);
+  renderForm();
+  renderPreview();
+}
+function updateKmEntry(i, field, val){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.kmEntries[i][field] = val;
+  renderPreview();
+}
+
 function addAdj(){
   const input = document.getElementById('newAdjInput');
   const val = input.value.trim();
@@ -895,7 +949,8 @@ function removeAdj(i){
   s.adj.splice(i,1); renderAdjList(); renderPreview();
 }
 
-function openSignPicker(){ document.getElementById('signModal').classList.add('open'); document.getElementById('signSearch').value=''; renderSignGrid(''); }
+let signPickerTarget = 'signKey';
+function openSignPicker(target){ signPickerTarget = target || 'signKey'; document.getElementById('signModal').classList.add('open'); document.getElementById('signSearch').value=''; renderSignGrid(''); }
 function closeSignPicker(){ document.getElementById('signModal').classList.remove('open'); }
 
 function renderSignGrid(q){
@@ -920,10 +975,10 @@ function renderSignGrid(q){
 function pickSign(key){
   const route = PROJECT.routes[activeRouteKey];
   const s = curSteps(route)[activeStepIdx];
-  if(s && (s.stopType==='ausfahrt' || s.stopType==='kreuz')){
+  if(signPickerTarget==='signKey' && s && (s.stopType==='ausfahrt' || s.stopType==='kreuz')){
     s.stopType = 'schild';
   }
-  updateStep('signKey', key);
+  updateStep(signPickerTarget, key);
   closeSignPicker();
   renderForm();
 }
@@ -1127,8 +1182,75 @@ function renderPreview(){
     return `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}">${inner}${numBadge?`<div class="junction-badge">${numBadge}</div>`:''}</div>`;
   }
 
+  function postsWrap(inner){ return `<div style="display:flex;flex-direction:column;align-items:center">${inner}<div class="sign-posts"><div class="post"></div><div class="post"></div></div></div>`; }
+  const cls = badgeClassLocal(displayRoute);
+
   let clusterHtml = '';
-  if(isMultiJunction){
+  if(s.stopType==='wegweiser'){
+    const entries = (s.wegweiserEntries||[]).filter(w=>w.dest);
+    const tafeln = (entries.length ? entries : [{dest:s.name||'Ziel', dir:'🡹'}]).map(w=>{
+      const letter = (w.routeNum||'').trim().charAt(0).toUpperCase();
+      const shieldCls = 'ALCKS'.includes(letter) ? ('road-shield-'+letter) : '';
+      const pc = WEGWEISER_PLATE_COLORS[w.plateColor||''] || WEGWEISER_PLATE_COLORS[''];
+      return `<div style="background:${pc.bg};color:${pc.text};border:3px solid ${pc.border};border-radius:3px;padding:.5rem .9rem;display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1rem;min-width:170px;max-width:280px;">
+        <span class="symbol-font" style="font-size:1.3rem;line-height:1">${w.dir||'🡹'}</span>
+        ${w.routeNum?`<span class="road-shield ${shieldCls}">${w.routeNum}</span>`:''}
+        <span>${applyDestMarkup(w.dest)}</span>
+      </div>`;
+    }).join('<div style="height:3px"></div>');
+    clusterHtml = `<div class="sign-cluster">${postsWrap(`<div style="display:flex;flex-direction:column;align-items:center">${tafeln}</div>`)}</div>`;
+
+  } else if(s.stopType==='kilometertafel'){
+    const kmEntries = (s.kmEntries||[]).filter(e=>e && (e.ort||e.km!==''));
+    const kmRows = kmEntries.map(e=>`
+      <div style="display:flex;justify-content:space-between;gap:1rem;width:100%;border-top:1px solid #1b2430;padding:.2rem 0">
+        <span>${applyDestMarkup(e.ort||'')}</span><span style="font-weight:700">${e.km!==''&&e.km!=null?e.km:'?'}</span>
+      </div>`).join('');
+    const boardKm = `<div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:3px;padding:.4rem .7rem .5rem;display:flex;flex-direction:column;align-items:center;min-width:170px;max-width:260px;font-family:'Barlow Condensed',sans-serif;font-weight:700">
+        <div style="margin-bottom:.3rem">${roadShieldHtml(displayRoute)}</div>
+        <div style="width:100%;font-size:.84rem;font-family:'Barlow',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${postsWrap(boardKm)}</div>`;
+
+  } else if(s.stopType==='tourist'){
+    const touristIcon = s.signKey && SIGNS[s.signKey];
+    const boardT = `<div style="background:#6b4423;color:#fff;border:3px solid #fff;outline:2px solid #6b4423;border-radius:3px;padding:.6rem .9rem;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-width:150px;max-width:260px;font-weight:700">
+        ${touristIcon?`<div class="custom-svg" style="width:42px;height:42px">${touristIcon}</div>`:''}
+        <div style="text-align:center">${applyDestMarkup(s.name||'Touristisches Ziel')}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${postsWrap(boardT)}</div>`;
+
+  } else if(s.stopType==='autohof'){
+    const iconAH = SIGNS['Icon1000AS'];
+    const boardAH = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
+        <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${iconAH}</div>
+        <div class="dest-block" style="text-align:center">Autohof${s.name?'<br>'+applyDestMarkup(s.name):''}</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${postsWrap(boardAH)}</div>`;
+
+  } else if(s.stopType==='autobahnende'){
+    const endIconAB = (cls!=='a') ? SIGNS['ABBlauEnde'] : SIGNS['ABGrünEnde'];
+    const boardAB = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
+        <div class="custom-svg" style="width:72px;height:72px;margin:0 auto .3rem">${endIconAB}</div>
+        <div class="dest-block" style="text-align:center">Autobahnende</div>
+      </div>`;
+    clusterHtml = `<div class="sign-cluster">${postsWrap(boardAB)}</div>`;
+
+  } else if(s.stopType==='schild'){
+    const secondBoardS = (s.signKey2 && SIGNS[s.signKey2]) ? `<div style="margin-bottom:.4rem">${boardHtml(displayRoute, '', SIGNS[s.signKey2], null)}</div>` : '';
+    const mainBoardS = boardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], null);
+    const zzHtml = (s.zusatzzeichen||[]).map(zzItem).filter(z=>z.icon||z.text).map(z=>`
+      <div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:4px;padding:.3rem .6rem;margin-top:.3rem;font-size:.76rem;text-align:center;font-weight:600;max-width:220px;display:flex;align-items:center;justify-content:center;gap:.4rem">
+        ${z.icon?`<span class="symbol-font" style="font-size:1rem">${z.icon}</span>`:''}${z.text?`<span>${z.text}</span>`:''}
+      </div>`).join('');
+    clusterHtml = `<div class="sign-cluster">${postsWrap(secondBoardS + mainBoardS + zzHtml)}</div>`;
+
+  } else if(s.stopType==='kreuzung' || s.stopType==='kreisverkehr'){
+    const adjList = s.adj||[];
+    const crossDests = adjList.length ? adjList.map(a=>[a.code].concat((a.extraDests||[]).filter(Boolean)).map(applyDestMarkup).join(', ')) : [applyDestMarkup(s.name)];
+    clusterHtml = `<div class="sign-cluster">${postsWrap(boardHtml(displayRoute, crossDests.join('<br>'), s.signKey&&SIGNS[s.signKey], null))}</div>`;
+
+  } else if(isMultiJunction){
     // one board per adjacent route, side by side (gantry-style), each on own posts
     clusterHtml += `<div class="sign-cluster gantry-mode">`;
     clusterHtml += `<div style="display:flex;flex-direction:column;align-items:center">${boardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null)}<div class="sign-posts"><div class="post"></div><div class="post"></div></div></div>`;
@@ -1206,10 +1328,10 @@ html,body{height:100%;}
 input,textarea,select{-webkit-user-select:text;-moz-user-select:text;user-select:text;}
 body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;background:var(--panel-bg);color:var(--ink);display:flex;flex-direction:column;min-height:100vh;}
 .topbar{background:#fff;border-bottom:1px solid var(--border);padding:.6rem 1.2rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;}
-.topbar-logo{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;font-size:1rem;color:var(--a-green);}
-.topbar .dirbtn{background:#fff;border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.8rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;}
+.topbar-logo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;color:var(--a-green);}
+.topbar .dirbtn{background:#fff;border:1px solid var(--border);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;}
 .topbar .dirbtn.active{background:var(--a-green);border-color:var(--a-green-d);color:#fff;}
-.topbar .gobtn{background:var(--a-green);color:#fff;border:none;font-weight:600;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.85rem;padding:.42rem 1.1rem;border-radius:5px;cursor:pointer;}
+.topbar .gobtn{background:var(--a-green);color:#fff;border:none;font-weight:600;font-family:'Barlow Condensed',sans-serif;font-size:.85rem;padding:.42rem 1.1rem;border-radius:5px;cursor:pointer;}
 .sim-wrap{flex:1;display:flex;flex-direction:column;align-items:center;}
 .scene{width:100%;max-width:780px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-bot) 100%);aspect-ratio:21/9;min-height:260px;}
 .sign-cluster{position:absolute;bottom:6%;right:5%;display:flex;flex-direction:column;align-items:center;}
@@ -1224,20 +1346,20 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single.w .custom-svg svg path[fill="#fff"],.sign-board-single.w .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.w .custom-svg svg path[fill="#ffffff"],.sign-board-single.w .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
 .sign-board-single.switchable{cursor:pointer;transition:transform .12s;}
 .sign-board-single.switchable:hover{transform:translateY(-3px) scale(1.03);}
-.sign-board-single .route-no{font-size:1.4rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
+.sign-board-single .route-no{font-size:1.4rem;font-family:'Barlow Condensed',sans-serif;}
 .sign-board-single .dest-block{font-size:.86rem;font-weight:500;margin-top:.35rem;}
 .sign-board-single .custom-svg{width:160px;height:140px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
 .sign-posts{display:flex;gap:50px;margin-top:-2px;}
 .sign-posts .post{width:6px;height:56px;background:linear-gradient(90deg,#888,#bbb,#888);}
-.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:1rem;padding:.18rem .48rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;z-index:2;}
+.junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:1rem;padding:.18rem .48rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed',sans-serif;z-index:2;}
 .signboard{background:var(--a-green);border:3px solid #fff;border-radius:4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem .6rem;text-align:center;font-weight:700;line-height:1.28;position:relative;}
 .signboard.s{background:var(--s-blue);}
 .info-panel{width:100%;max-width:780px;background:#fff;border-bottom:1px solid var(--border);}
 .change-route-row{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.2rem .3rem;font-size:.95rem;flex-wrap:wrap;}
-.change-route-pill{border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:.25rem .8rem;font-size:.9rem;background:#fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;}
+.change-route-pill{border:1px solid var(--accent);color:var(--accent);border-radius:5px;padding:.25rem .8rem;font-size:.9rem;background:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:600;}
 .narrative{padding:1rem 1.6rem 0;max-width:680px;margin:0 auto;font-size:1.05rem;line-height:1.65;}
-.meta-row{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem 1.2rem 0;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.8rem;color:var(--muted);}
+.meta-row{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem 1.2rem 0;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:.8rem;color:var(--muted);}
 .controls{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;padding:1.4rem 1.2rem 2rem;}
 .continue-btn{border:none;color:#fff;background:var(--accent);font-family:'Barlow',sans-serif;font-style:italic;font-weight:700;font-size:1.05rem;padding:.75rem 2.4rem;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;}
 .continue-btn:hover{filter:brightness(1.1);box-shadow:0 5px 14px rgba(0,0,0,.24);transform:translateY(-1px);}
@@ -1570,6 +1692,61 @@ function simSwitchToCode(code, fromRouteName){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function simSleep(ms){ return new Promise(r=>setTimeout(r, ms)); }
+
+async function simExportRoutePdf(){
+  if(!simState.route){ await uiAlert('Bitte zuerst eine Route starten.'); return; }
+  if(typeof html2canvas === 'undefined' || typeof window.jspdf === 'undefined'){
+    await uiAlert('Die Export-Bibliotheken konnten nicht geladen werden (z.B. keine Internetverbindung im Vorschau-Modus). PDF-Export ist daher gerade nicht verfügbar.');
+    return;
+  }
+  const btn = document.getElementById('simExportBtn');
+  const oldLabel = btn ? btn.textContent : '';
+  const savedIdx = simState.idx, savedPhase = simState.phase, savedNotice = simState.switchNotice;
+
+  // Alle (Position, Phase)-Kombinationen der aktuellen Route/Richtung sammeln
+  const jobs = [];
+  for(let p=0; p<simState.realIdxList.length; p++){
+    const st = simFindStopAt(p);
+    const n = simPhaseCount(st);
+    for(let ph=0; ph<n; ph++) jobs.push({p, ph});
+  }
+
+  const { jsPDF } = window.jspdf;
+  let doc = null;
+
+  try{
+    for(let i=0;i<jobs.length;i++){
+      if(btn) btn.textContent = `⏳ ${i+1}/${jobs.length}…`;
+      simState.idx = jobs[i].p;
+      simState.phase = jobs[i].ph;
+      simState.switchNotice = null;
+      simRenderStep();
+      await simSleep(60);
+      const sceneEl = document.querySelector('#simSceneWrap .scene');
+      if(!sceneEl) continue;
+      const canvas = await html2canvas(sceneEl, { backgroundColor:null, scale:2 });
+      const imgData = canvas.toDataURL('image/png');
+      const pageW = 280, pageH = pageW * (canvas.height/canvas.width);
+      if(!doc){
+        doc = new jsPDF({ orientation:'landscape', unit:'mm', format:[pageW+20, pageH+20] });
+      } else {
+        doc.addPage([pageW+20, pageH+20], 'landscape');
+      }
+      doc.addImage(imgData, 'PNG', 10, 10, pageW, pageH);
+    }
+    if(doc){
+      doc.save(`${simState.route.name}-${simState.dir}-Schilder.pdf`);
+    }
+  } catch(e){
+    await uiAlert('Export fehlgeschlagen: ' + (e && e.message ? e.message : e));
+  } finally {
+    simState.idx = savedIdx; simState.phase = savedPhase; simState.switchNotice = savedNotice;
+    simRenderStep();
+    if(btn) btn.textContent = oldLabel;
+  }
+}
+
 async function simGoToLocationCode(){
   const inputEl = document.getElementById('simCodeInput');
   const code = (inputEl.value||'').trim();
@@ -1883,13 +2060,14 @@ function simRenderStep(){
   } else if(s.stopType==='schild'){
     // ── Schild mit optionalen Zusatzzeichen darunter ──
     phaseLabel = 'Schild';
+    const secondBoardS = (s.signKey2 && SIGNS[s.signKey2]) ? `<div style="margin-bottom:.4rem">${simBoardHtml(displayRoute, '', SIGNS[s.signKey2], null, false)}</div>` : '';
     const mainBoardS = simBoardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null, false);
     const zzHtml = (s.zusatzzeichen||[]).map(zzItem).filter(z=>z.icon||z.text).map(z=>`
       <div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:4px;padding:.3rem .6rem;margin-top:.3rem;font-size:.76rem;text-align:center;font-weight:600;max-width:220px;display:flex;align-items:center;justify-content:center;gap:.4rem">
         ${z.icon?`<span class="symbol-font" style="font-size:1rem">${z.icon}</span>`:''}${z.text?`<span>${applyDestMarkup(z.text)}</span>`:''}
       </div>
     `).join('');
-    clusterHtml = `<div class="sign-cluster">${simPostsWrap(mainBoardS + zzHtml)}</div>`;
+    clusterHtml = `<div class="sign-cluster">${simPostsWrap(secondBoardS + mainBoardS + zzHtml)}</div>`;
 
   } else if(s.stopType==='vba'){
     // ── VBA: je Fahrstreifen ein Tempo-Schild (A), dazwischen ein Symbol-Schild (B) ──
@@ -1922,7 +2100,7 @@ function simRenderStep(){
         return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${SIGNS['Tempolimit'+val]}</div>`;
       }
       const label = val ? val : '';
-      return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;font-size:1.1rem;color:#1b2430">${label}</div>`;
+      return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.1rem;color:#1b2430">${label}</div>`;
     }
     function vbaBBoard(val, infoText){
       if(val==='Achtung'){
@@ -2009,12 +2187,17 @@ function simRenderStep(){
     clusterHtml += `</div>`;
 
   } else if(s.stopType==='kilometertafel'){
-    // ── Kilometertafel: kleine weiße Tafel mit der Kilometrierung ──
+    // ── Kilometertafel: oben der Autobahnname, darunter bis zu 5 Orte mit Kilometrierung ──
     phaseLabel = 'Kilometertafel';
-    const kmVal = (s.km!=='' && s.km!=null) ? s.km : '?';
-    const boardKm = `<div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:2px;padding:.3rem .6rem;display:flex;flex-direction:column;align-items:center;min-width:70px;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700">
-        <div style="font-size:.6rem;opacity:.75">km</div>
-        <div style="font-size:1.15rem;line-height:1">${kmVal}</div>
+    const kmEntries = (s.kmEntries||[]).filter(e=>e && (e.ort||e.km!==''));
+    const kmRows = kmEntries.map(e=>`
+      <div style="display:flex;justify-content:space-between;gap:1rem;width:100%;border-top:1px solid #1b2430;padding:.2rem 0">
+        <span>${applyDestMarkup(e.ort||'')}</span>
+        <span style="font-weight:700">${e.km!==''&&e.km!=null?e.km:'?'}</span>
+      </div>`).join('');
+    const boardKm = `<div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:3px;padding:.4rem .7rem .5rem;display:flex;flex-direction:column;align-items:center;min-width:170px;max-width:260px;font-family:'Barlow Condensed',sans-serif;font-weight:700">
+        <div style="margin-bottom:.3rem">${roadShieldHtml(displayRoute)}</div>
+        <div style="width:100%;font-size:.84rem;font-family:'Barlow',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardKm)}</div>`;
 
@@ -2217,9 +2400,9 @@ document.getElementById('simSceneWrap').innerHTML = `
       Standortcode ein (z.B. <span class="mono" style="color:var(--text)">A5-A-1</span>), um sofort an diese Stelle zu springen.
     </p>
     <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
-      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Route wählen</span>
-      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Richtung wählen</span>
-      <span style="background:var(--a-green);color:#fff;font-size:.72rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Starten →</span>
+      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Route wählen</span>
+      <span style="background:var(--bg4);color:var(--muted);font-size:.72rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Richtung wählen</span>
+      <span style="background:var(--a-green);color:#fff;font-size:.72rem;font-family:'Barlow Condensed',sans-serif;font-weight:600;padding:.3rem .7rem;border-radius:999px;">Starten →</span>
     </div>
   </div>`;
 simTryLoadFromUrl(); // überschreibt den Platzhalter, falls die URL einen gültigen Step adressiert (z.B. ?A1-B-80)
