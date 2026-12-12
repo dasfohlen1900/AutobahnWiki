@@ -28,7 +28,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.6rem 1rem;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;}
 .topbar .logo{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700;color:var(--a-green);font-size:1rem;letter-spacing:.03em;}
 .topbar select, .topbar input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.85rem;padding:.35rem .55rem;border-radius:5px;}
-.btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:.82rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;font-family:'Barlow',sans-serif;font-weight:500;transition:background .15s;}
+.btn{background:var(--bg3);border:1px solid var(--border2);color:var(--text);font-size:.82rem;padding:.4rem .8rem;border-radius:5px;cursor:pointer;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:500;transition:background .15s;}
 .btn:hover{background:var(--bg4);}
 .btn.primary{background:var(--a-green);border-color:#065c2c;color:#fff;font-weight:600;}
 .btn.primary:hover{background:#086a34;}
@@ -68,7 +68,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .field label{font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.72rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;}
 .field input, .field textarea, .field select{
   background:var(--bg3);border:1px solid var(--border2);color:var(--text);
-  padding:.45rem .6rem;border-radius:5px;font-family:'Barlow',sans-serif;font-size:.86rem;
+  padding:.45rem .6rem;border-radius:5px;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.86rem;
 }
 .field textarea{resize:vertical;min-height:60px;}
 .field-row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;}
@@ -119,16 +119,19 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single.w{background:#ffffff;color:#1b2430;border-color:#1b2430;}
 .sign-board-single.w .custom-svg svg path[fill="#fff"],.sign-board-single.w .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.w .custom-svg svg path[fill="#ffffff"],.sign-board-single.w .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
 .sign-board-single .route-no{font-size:1.35rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
-.sign-board-single .dest-block{font-size:.82rem;font-weight:500;margin-top:.35rem;font-family:'Barlow',sans-serif;}
+.sign-board-single .dest-block{font-size:.82rem;font-weight:500;margin-top:.35rem;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .sign-board-single .custom-svg{width:150px;height:130px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
+.stacked-board{width:120px;box-sizing:border-box;overflow:hidden;}
+.stacked-board .sign-board-single{width:100%;box-sizing:border-box;min-width:0;max-width:none;padding:.35rem;}
+.stacked-board .custom-svg{width:100%!important;height:80px!important;}
 .sign-posts{display:flex;gap:46px;margin-top:-2px;}
 .sign-posts .post{width:6px;height:52px;background:linear-gradient(90deg,#888,#bbb,#888);}
 .junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:.95rem;padding:.18rem .45rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;z-index:2;}
 .signboard{background:var(--a-green);border:3px solid #fff;border-radius:4px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem .6rem;text-align:center;font-weight:700;line-height:1.28;position:relative;}
 .signboard.s{background:var(--s-blue);}
 .signboard .route-no{font-size:1.1rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
-.signboard .dest-line{font-size:.78rem;font-weight:500;margin-top:.15rem;font-family:'Barlow',sans-serif;}
+.signboard .dest-line{font-size:.78rem;font-weight:500;margin-top:.15rem;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .signboard .custom-svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;}
 .signboard .custom-svg svg{max-width:100%;max-height:100%;}
 
@@ -140,7 +143,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .modal-overlay.open{display:flex;}
 .modal{background:#fff;border:1px solid var(--border2);border-radius:10px;width:90%;max-width:900px;height:80vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.2);}
 .modal-head{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.8rem;}
-.modal-head input{flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:.5rem .8rem;border-radius:6px;font-family:'Barlow',sans-serif;font-size:.9rem;}
+.modal-head input{flex:1;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:.5rem .8rem;border-radius:6px;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.9rem;}
 .modal-head .close{cursor:pointer;color:var(--muted);font-size:1.3rem;padding:0 .4rem;}
 .modal-body{flex:1;overflow-y:auto;padding:1rem;}
 .sign-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem;}
@@ -153,7 +156,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .symbol-font{font-family:'Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .inline-sign-icon{position:relative;}
 .inline-sign-icon svg{width:100%;height:100%;display:block;}
-.road-shield{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:4px;padding:1px 6px;font-size:.85rem;text-decoration:none!important;box-shadow:0 1px 2px rgba(0,0,0,.2);margin:0 2px;vertical-align:middle;font-family:'Barlow',sans-serif;letter-spacing:.5px;}
+.road-shield{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:4px;padding:1px 6px;font-size:.85rem;text-decoration:none!important;box-shadow:0 1px 2px rgba(0,0,0,.2);margin:0 2px;vertical-align:middle;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;letter-spacing:.5px;}
 .road-shield-A{background-color:#00875a;color:#fff;border:1.5px solid #005c3e;}
 .road-shield-L{background-color:#ff8b00;color:#fff;border:1.5px solid #c26a00;}
 .road-shield-C{background-color:#ffc400;color:#172b4d;border:1.5px solid #d9a500;}
@@ -170,7 +173,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .wegweiser-tag button:hover{color:#c23030;}
 .ui-dialog{background:#fff;border:1px solid var(--border2);border-radius:10px;width:90%;max-width:380px;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:1.3rem 1.3rem 1.1rem;display:flex;flex-direction:column;gap:.9rem;}
 .ui-dialog-msg{font-size:.92rem;color:var(--text);line-height:1.45;white-space:pre-wrap;}
-.ui-dialog-input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:.5rem .7rem;border-radius:6px;font-family:'Barlow',sans-serif;font-size:.9rem;width:100%;}
+.ui-dialog-input{background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:.5rem .7rem;border-radius:6px;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.9rem;width:100%;}
 .ui-dialog-actions{display:flex;justify-content:flex-end;gap:.5rem;}
 .ui-dialog-actions .btn{padding:.42rem 1rem;}
 
@@ -829,7 +832,7 @@ function renderAdjList(){
         ${roadShieldHtml(a.code)}
         <button onclick="removeAdj(${i})" style="margin-left:auto">✕</button>
       </div>
-      <input type="text" value="${(a.extraDests||[]).join(' | ')}" placeholder="eigene Ziele dieser Rampe, getrennt mit |" oninput="updateAdjDests(${i}, this.value)" style="font-family:'Barlow',sans-serif;font-size:.78rem;padding:.3rem .5rem;border-radius:4px;border:1px solid var(--border2);background:#fff">
+      <input type="text" value="${(a.extraDests||[]).join(' | ')}" placeholder="eigene Ziele dieser Rampe, getrennt mit |" oninput="updateAdjDests(${i}, this.value)" style="font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.78rem;padding:.3rem .5rem;border-radius:4px;border:1px solid var(--border2);background:#fff">
     </div>
   `).join('') || '<div style="color:var(--dim);font-size:.76rem">keine</div>';
 }
@@ -1061,7 +1064,7 @@ function renderZusatzzeichenField(s){
       <select class="symbol-font" style="width:42px;flex:none;font-size:1.1rem" onchange="updateZusatzzeichen(${i}, 'icon', this.value)">
         ${ZUSATZZEICHEN_SINNBILDER.map(o=>`<option value="${o.v}" ${item.icon===o.v?'selected':''}>${o.v||'–'}</option>`).join('')}
       </select>
-      <input type="text" value="${(item.text||'').replace(/"/g,'&quot;')}" placeholder="Text (optional)" oninput="updateZusatzzeichen(${i}, 'text', this.value)" style="flex:1;background:none;border:none;font-family:'Barlow',sans-serif;font-size:.82rem;color:var(--text)">
+      <input type="text" value="${(item.text||'').replace(/"/g,'&quot;')}" placeholder="Text (optional)" oninput="updateZusatzzeichen(${i}, 'text', this.value)" style="flex:1;background:none;border:none;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.82rem;color:var(--text)">
       <button onclick="removeZusatzzeichen(${i})">✕</button>
     </div>`;
   }).join('') || '<div style="color:var(--dim);font-size:.76rem">keine</div>';
@@ -1208,7 +1211,7 @@ function renderPreview(){
       </div>`).join('');
     const boardKm = `<div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:3px;padding:.4rem .7rem .5rem;display:flex;flex-direction:column;align-items:center;min-width:170px;max-width:260px;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700">
         <div style="margin-bottom:.3rem">${roadShieldHtml(displayRoute)}</div>
-        <div style="width:100%;font-size:.84rem;font-family:'Barlow',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
+        <div style="width:100%;font-size:.84rem;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${postsWrap(boardKm)}</div>`;
 
@@ -1237,8 +1240,8 @@ function renderPreview(){
     clusterHtml = `<div class="sign-cluster">${postsWrap(boardAB)}</div>`;
 
   } else if(s.stopType==='schild'){
-    const secondBoardS = (s.signKey2 && SIGNS[s.signKey2]) ? `<div style="margin-bottom:.4rem">${boardHtml(displayRoute, '', SIGNS[s.signKey2], null)}</div>` : '';
-    const mainBoardS = boardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], null);
+    const secondBoardS = (s.signKey2 && SIGNS[s.signKey2]) ? `<div class="stacked-board" style="margin-bottom:.4rem">${boardHtml(displayRoute, '', SIGNS[s.signKey2], null)}</div>` : '';
+    const mainBoardS = `<div class="stacked-board">${boardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], null)}</div>`;
     const zzHtml = (s.zusatzzeichen||[]).map(zzItem).filter(z=>z.icon||z.text).map(z=>`
       <div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:4px;padding:.3rem .6rem;margin-top:.3rem;font-size:.76rem;text-align:center;font-weight:600;max-width:220px;display:flex;align-items:center;justify-content:center;gap:.4rem">
         ${z.icon?`<span class="symbol-font" style="font-size:1rem">${z.icon}</span>`:''}${z.text?`<span>${z.text}</span>`:''}
@@ -1350,6 +1353,9 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single .dest-block{font-size:.86rem;font-weight:500;margin-top:.35rem;}
 .sign-board-single .custom-svg{width:160px;height:140px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
+.stacked-board{width:120px;box-sizing:border-box;overflow:hidden;}
+.stacked-board .sign-board-single{width:100%;box-sizing:border-box;min-width:0;max-width:none;padding:.35rem;}
+.stacked-board .custom-svg{width:100%!important;height:80px!important;}
 .sign-posts{display:flex;gap:50px;margin-top:-2px;}
 .sign-posts .post{width:6px;height:56px;background:linear-gradient(90deg,#888,#bbb,#888);}
 .junction-badge{position:absolute;bottom:-10px;left:-10px;background:#111;color:#fff;font-weight:700;font-size:1rem;padding:.18rem .48rem;border-radius:3px;border:2px solid #fff;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;z-index:2;}
@@ -1361,11 +1367,11 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .narrative{padding:1rem 1.6rem 0;max-width:680px;margin:0 auto;font-size:1.05rem;line-height:1.65;}
 .meta-row{display:flex;justify-content:center;gap:1.2rem;flex-wrap:wrap;padding:.8rem 1.2rem 0;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.8rem;color:var(--muted);}
 .controls{display:flex;flex-direction:row-reverse;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7rem;padding:1.4rem 1.2rem 2rem;}
-.continue-btn{border:none;color:#fff;background:var(--accent);font-family:'Barlow',sans-serif;font-style:italic;font-weight:700;font-size:1.05rem;padding:.75rem 2.4rem;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;}
+.continue-btn{border:none;color:#fff;background:var(--accent);font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-style:italic;font-weight:700;font-size:1.05rem;padding:.75rem 2.4rem;border-radius:999px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.18);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease;}
 .continue-btn:hover{filter:brightness(1.1);box-shadow:0 5px 14px rgba(0,0,0,.24);transform:translateY(-1px);}
 .continue-btn:active{transform:translateY(0);box-shadow:0 2px 6px rgba(0,0,0,.18);}
 .continue-btn:disabled{opacity:.35;cursor:not-allowed;background:var(--muted,#999);box-shadow:none;transform:none;filter:none;}
-.stepback-btn{background:#fff;border:1.5px solid #d8d8d8;color:#555;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Barlow',sans-serif;padding:.65rem 1.4rem;border-radius:999px;transition:border-color .12s ease,color .12s ease,background .12s ease;}
+.stepback-btn{background:#fff;border:1.5px solid #d8d8d8;color:#555;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;padding:.65rem 1.4rem;border-radius:999px;transition:border-color .12s ease,color .12s ease,background .12s ease;}
 .stepback-btn:hover{border-color:var(--accent);color:var(--accent);background:#fafafa;}
 .stepback-btn:disabled{opacity:.3;cursor:not-allowed;background:#fff;color:#555;border-color:#d8d8d8;}
 .welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;padding:3rem 1.5rem;max-width:480px;margin:0 auto;}
@@ -1913,7 +1919,7 @@ function simRenderStep(){
       const icon2 = s2.stopType==='kreuz' ? SIGNS['Icon1000Kreuz'] : SIGNS['Icon1000AS'];
       return `<div class="sign-board-single${(cls2!=='a'?' '+cls2:'')}" style="min-width:170px">
         <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${icon2}</div>
-        ${s2.num?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls2==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed',sans-serif">${s2.num}</span></div>`:''}
+        ${s2.num?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls2==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif">${s2.num}</span></div>`:''}
         <div class="dest-block" style="text-align:center">${simDestLines(s2).join('<br>')}</div>
         <div style="text-align:center;margin-top:.3rem;font-size:.78rem;opacity:.9">${distLabel}</div>
       </div>`;
@@ -2060,8 +2066,11 @@ function simRenderStep(){
   } else if(s.stopType==='schild'){
     // ── Schild mit optionalen Zusatzzeichen darunter ──
     phaseLabel = 'Schild';
-    const secondBoardS = (s.signKey2 && SIGNS[s.signKey2]) ? `<div style="margin-bottom:.4rem">${simBoardHtml(displayRoute, '', SIGNS[s.signKey2], null, false)}</div>` : '';
-    const mainBoardS = simBoardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null, false);
+    const hasSecondSignS = !!(s.signKey2 && SIGNS[s.signKey2]);
+    const secondBoardS = hasSecondSignS ? `<div class="stacked-board" style="margin-bottom:.4rem">${simBoardHtml(displayRoute, '', SIGNS[s.signKey2], null, false)}</div>` : '';
+    const mainBoardS = hasSecondSignS
+      ? `<div class="stacked-board">${simBoardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null, false)}</div>`
+      : simBoardHtml(displayRoute, s.name, s.signKey&&SIGNS[s.signKey], showNum?s.num:null, false);
     const zzHtml = (s.zusatzzeichen||[]).map(zzItem).filter(z=>z.icon||z.text).map(z=>`
       <div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:4px;padding:.3rem .6rem;margin-top:.3rem;font-size:.76rem;text-align:center;font-weight:600;max-width:220px;display:flex;align-items:center;justify-content:center;gap:.4rem">
         ${z.icon?`<span class="symbol-font" style="font-size:1rem">${z.icon}</span>`:''}${z.text?`<span>${applyDestMarkup(z.text)}</span>`:''}
@@ -2197,7 +2206,7 @@ function simRenderStep(){
       </div>`).join('');
     const boardKm = `<div style="background:#fff;color:#1b2430;border:2px solid #1b2430;border-radius:3px;padding:.4rem .7rem .5rem;display:flex;flex-direction:column;align-items:center;min-width:170px;max-width:260px;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:700">
         <div style="margin-bottom:.3rem">${roadShieldHtml(displayRoute)}</div>
-        <div style="width:100%;font-size:.84rem;font-family:'Barlow',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
+        <div style="width:100%;font-size:.84rem;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardKm)}</div>`;
 
@@ -2222,7 +2231,7 @@ function simRenderStep(){
     }
     const boardAH = `<div class="sign-board-single${(cls!=='a'?' '+cls:'')}" style="min-width:170px">
         <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${iconAH}</div>
-        ${nextAsNum?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed',sans-serif">${nextAsNum}</span></div>`:''}
+        ${nextAsNum?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif">${nextAsNum}</span></div>`:''}
         <div class="dest-block" style="text-align:center">Autohof${s.name?'<br>'+applyDestMarkup(s.name):''}</div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardAH)}</div>`;
