@@ -93,7 +93,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .preview-head{padding:.7rem 1rem;border-bottom:1px solid var(--border);font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--dim);text-transform:uppercase;letter-spacing:.07em;}
 .preview-body{flex:1;display:flex;flex-direction:column;align-items:center;padding:1.2rem;gap:1rem;}
 
-.scene{width:100%;max-width:640px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%, var(--sky-bot) 100%);aspect-ratio:21/9;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:background .4s ease;}
+.scene{width:100%;max-width:1100px;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--sky-top) 0%, var(--sky-bot) 100%);aspect-ratio:21/9;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.08);transition:background .4s ease;}
 .scene.night{background:radial-gradient(ellipse at 75% 15%,rgba(255,255,255,.55) 0 2px,transparent 3px),linear-gradient(180deg,#050a16 0%,#0e1b30 55%,#1b2c40 100%);}
 .scene.night::before{content:'';position:absolute;inset:0;background:
   radial-gradient(1px 1px at 10% 20%,#fff,transparent),
@@ -110,7 +110,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .nightbtn.active{background:#1b2430;color:#fff;border-color:#1b2430;}
 .sign-cluster{position:absolute;bottom:6%;right:5%;display:flex;flex-direction:column;align-items:center;}
 .sign-cluster.gantry-mode{right:auto;left:7%;width:86%;flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:.5%;}
-.sign-board-single{background:var(--a-green);border:3px solid #fff;border-radius:6px;color:#fff;padding:.6rem .85rem;text-align:left;font-weight:700;line-height:1.3;position:relative;min-width:150px;max-width:220px;}
+.sign-board-single{background:var(--a-green);border:3px solid #fff;border-radius:6px;color:#fff;padding:.75rem 1.05rem;text-align:left;font-weight:700;line-height:1.3;position:relative;min-width:190px;max-width:280px;font-size:1.08em;}
 .sign-board-single.s{background:var(--s-blue);}
 .sign-board-single.l{background:var(--l-orange);}
 .sign-board-single.c{background:var(--c-yellow);color:#1b1400;}
@@ -120,7 +120,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .sign-board-single.w .custom-svg svg path[fill="#fff"],.sign-board-single.w .custom-svg svg path[fill="#FFFFFF"],.sign-board-single.w .custom-svg svg path[fill="#ffffff"],.sign-board-single.w .custom-svg svg path[fill="white"]{fill:#1b2430 !important;}
 .sign-board-single .route-no{font-size:1.35rem;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
 .sign-board-single .dest-block{font-size:.82rem;font-weight:500;margin-top:.35rem;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;}
-.sign-board-single .custom-svg{width:150px;height:130px;display:flex;align-items:center;justify-content:center;}
+.sign-board-single .custom-svg{width:185px;height:160px;display:flex;align-items:center;justify-content:center;}
 .sign-board-single .custom-svg svg{max-width:100%;max-height:100%;}
 .stacked-board{width:120px;box-sizing:border-box;overflow:hidden;}
 .stacked-board .sign-board-single{width:100%;box-sizing:border-box;min-width:0;max-width:none;padding:.35rem;}
@@ -135,7 +135,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .signboard .custom-svg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:4px;}
 .signboard .custom-svg svg{max-width:100%;max-height:100%;}
 
-.preview-narrative{width:100%;max-width:640px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.92rem;line-height:1.6;color:var(--text);}
+.preview-narrative{width:100%;max-width:1100px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:1rem;font-size:.92rem;line-height:1.6;color:var(--text);}
 .preview-meta{display:flex;gap:1rem;flex-wrap:wrap;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);}
 
 /* ══ SIGN PICKER MODAL ══ */
@@ -162,6 +162,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
 .road-shield-C{background-color:#ffc400;color:#172b4d;border:1.5px solid #d9a500;}
 .road-shield-K{background-color:#fff;color:#172b4d;border:1.5px solid #000;}
 .road-shield-S{background-color:#1a56db;color:#fff;border:1.5px solid #1e40af;}
+.road-shield.dashed{border-style:dashed!important;}
 .wegweiser-row{display:flex;gap:.4rem;align-items:center;}
 .wegweiser-row input{flex:1;}
 .wegweiser-row select{width:62px;text-align:center;font-size:1.1rem;}
@@ -266,7 +267,7 @@ body{font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;b
     <button class="btn" onclick="simExportRoutePdf()" id="simExportBtn">📄 Route als PDF</button>
   </div>
   <div style="flex:1;display:flex;flex-direction:column;align-items:center;overflow-y:auto;background:var(--bg3);">
-    <div id="simSceneWrap" style="width:100%;max-width:780px;padding:1.2rem;"></div>
+    <div id="simSceneWrap" style="width:100%;max-width:1100px;padding:1.2rem;"></div>
   </div>
 </div>
 
@@ -1006,19 +1007,23 @@ function narrativeFor(route, s, idx, steps){
   return sentences.join(' ');
 }
 
-function roadShieldSingle(code){
+function roadShieldSingle(code, dashed){
   const letter = String(code).trim().charAt(0).toUpperCase();
   const cls = 'ALCKS'.includes(letter) ? ('road-shield-'+letter) : '';
-  return `<span class="road-shield ${cls}">${code}</span>`;
+  return `<span class="road-shield ${cls}${dashed?' dashed':''}">${code}</span>`;
 }
-function roadShieldHtml(code){
+function roadShieldHtml(code, dashed){
   if(!code) return '';
   // Mehrere Autobahnen auf einer Trasse (z.B. "A1/A7"): getrennt mit "/" eingeben,
   // werden als eigenständige, jeweils korrekt eingefärbte Shields nebeneinander dargestellt.
   const parts = String(code).split('/').map(p=>p.trim()).filter(Boolean);
-  if(parts.length <= 1) return roadShieldSingle(code);
-  return parts.map(roadShieldSingle).join(' ');
+  if(parts.length <= 1) return roadShieldSingle(code, dashed);
+  return parts.map(p=>roadShieldSingle(p, dashed)).join(' ');
 }
+function looksLikeRouteCode(code){
+  return /^[A-ZÄÖÜ]{1,3}\d/.test(String(code).trim());
+}
+const DEST_COLOR_WORDS = { grün:'#00875a', blau:'#1a56db', rot:'#c0392b', gelb:'#ffae00', orange:'#ff8b00', weiß:'#ffffff', schwarz:'#000000' };
 function badgeClassLocal(code){
   if(!code) return 'a';
   if(/^[A-ZÄÖÜ]{3}\d/.test(code)) return 'w';
@@ -1880,36 +1885,58 @@ function simPostsWrap(innerHtml){
 }
 
 function applySignIconMarkup(text){
-  return text.replace(/\[([^\[\]]+)\]/g, (match, name)=>{
+  // (Code) oder ([Code]): road-shield mit GESTRICHELTEM Rand (z.B. "(A2)" oder "([A2])")
+  text = text.replace(/\(\s*\[?([^()\[\]]+)\]?\s*\)/g, (match, code)=>{
+    code = code.trim();
+    if(!code) return match;
+    return roadShieldHtml(code, true);
+  });
+  // [Name]: Schild-Icon, oder road-shield bei echtem Routenpräfix (z.B. "A2", "L7"), sonst unverändert
+  text = text.replace(/\[([^\[\]]+)\]/g, (match, name)=>{
     if(name === 'X') return match; // [X]-Sperrvermerk wird separat behandelt
     const icon = SIGNS[name];
-    if(!icon) return match;
-    return `<span class="inline-sign-icon" style="display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.22em;line-height:1">${icon}</span>`;
+    if(icon) return `<span class="inline-sign-icon" style="display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.22em;line-height:1">${icon}</span>`;
+    if(looksLikeRouteCode(name)) return roadShieldHtml(name, false);
+    return match;
   });
+  return text;
 }
-function applyDestMarkup(text){
+function applyDestMarkup(text, opts){
+  opts = opts || {};
   if(typeof text !== 'string') return text;
+  // Farb-Präfix am Anfang, z.B. "[grün] Ziel" -> Text in Grün. Auf "far" (opts.skipColor) wird nur der Tag entfernt, ohne Farbe.
+  let colorOpen = '', colorClose = '';
+  const colorMatch = text.match(/^\[([a-zäöüß]+)\]\s*/i);
+  if(colorMatch && DEST_COLOR_WORDS[colorMatch[1].toLowerCase()]){
+    text = text.slice(colorMatch[0].length);
+    if(!opts.skipColor){
+      colorOpen = `<span style="color:${DEST_COLOR_WORDS[colorMatch[1].toLowerCase()]}">`;
+      colorClose = `</span>`;
+    }
+  }
   const m = text.match(/^(.*?)\s*\[X\]\s*$/);
-  if(!m) return applySignIconMarkup(text);
+  if(!m) return colorOpen + applySignIconMarkup(text) + colorClose;
   const base = applySignIconMarkup(m[1].trim());
-  return `<span style="color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c0392b">${base}</span><span style="color:#c0392b;font-weight:800;margin-left:.25em">✕</span>`;
+  return colorOpen + `<span style="color:#c0392b;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c0392b">${base}</span><span style="color:#c0392b;font-weight:800;margin-left:.25em">✕</span>` + colorClose;
 }
-function simDestLines(s){
+function simDestLines(s, opts){
+  opts = opts || {};
+  const dm = t => applyDestMarkup(t, opts);
   const displayRouteD = s.routeOverride || (simState.route ? simState.route.name : '');
   const routeParts = String(displayRouteD).split('/').map(p=>p.trim()).filter(Boolean);
   let lines;
   if(s.stopType==='ausfahrt' && routeParts.length>1){
     // ── AS mit 2 Nummern (geteilte Trasse, z.B. A2/A10): jede Nummer bekommt ihre eigenen, vollständigen Ziele ──
-    const group1 = [s.name].concat((s.extraDests||[]).filter(Boolean)).map(applyDestMarkup);
+    const group1 = [s.name].concat((s.extraDests||[]).filter(Boolean)).map(dm);
     lines = [roadShieldSingle(routeParts[0]) + ' ' + group1.join(', ')];
-    const group2 = (s.extraDests2||[]).filter(Boolean).map(applyDestMarkup);
+    const group2 = (s.extraDests2||[]).filter(Boolean).map(dm);
     if(group2.length) lines.push(roadShieldSingle(routeParts[1]) + ' ' + group2.join(', '));
   } else {
-    lines = [s.name].concat((s.extraDests||[]).filter(Boolean)).map(applyDestMarkup);
+    lines = [s.name].concat((s.extraDests||[]).filter(Boolean)).map(dm);
   }
   if(s.stopType==='ausfahrt' && (s.adj||[]).length){
     s.adj.forEach(a=>{
-      const destsA = (a.extraDests||[]).filter(Boolean).map(applyDestMarkup);
+      const destsA = (a.extraDests||[]).filter(Boolean).map(dm);
       lines.push(roadShieldHtml(a.code) + (destsA.length ? ' '+destsA.join(', ') : ''));
     });
   }
@@ -1957,7 +1984,7 @@ function simRenderStep(){
       return `<div class="sign-board-single${(cls2!=='a'?' '+cls2:'')}" style="min-width:170px">
         <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${icon2}</div>
         ${s2.num?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls2==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif">${s2.num}</span></div>`:''}
-        <div class="dest-block" style="text-align:center">${simDestLines(s2).join('<br>')}</div>
+        <div class="dest-block" style="text-align:center">${simDestLines(s2, {skipColor:true}).join('<br>')}</div>
         <div style="text-align:center;margin-top:.3rem;font-size:.78rem;opacity:.9">${distLabel}</div>
       </div>`;
     }
