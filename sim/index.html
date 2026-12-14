@@ -831,12 +831,35 @@ function renderAdjList(){
   el.innerHTML = (s.adj||[]).map((a,i)=>`
     <div class="adj-tag" style="flex-direction:column;align-items:stretch;gap:.3rem">
       <div style="display:flex;align-items:center;gap:.4rem">
+        <input type="text" value="${(a.code||'').replace(/"/g,'&quot;')}" placeholder="Code (z.B. A82)" oninput="updateAdjCodeSilent(${i}, this.value)" onchange="renderAdjList()" onkeydown="if(event.key==='Enter')renderAdjList()" style="width:90px;flex:none;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.78rem;padding:.3rem .5rem;border-radius:4px;border:1px solid var(--border2);background:#fff">
         ${roadShieldHtml(a.code)}
         <button onclick="removeAdj(${i})" style="margin-left:auto">✕</button>
       </div>
       <input type="text" value="${(a.extraDests||[]).join(' | ')}" placeholder="eigene Ziele dieser Rampe, getrennt mit |" oninput="updateAdjDests(${i}, this.value)" style="font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-size:.78rem;padding:.3rem .5rem;border-radius:4px;border:1px solid var(--border2);background:#fff">
+      <input type="text" value="${(a.targetCode||'').replace(/"/g,'&quot;')}" placeholder="Überleitungsziel (opt., z.B. A2-A-27)" oninput="updateAdjTarget(${i}, this.value)" style="font-size:.78rem;padding:.3rem .5rem;border-radius:4px;border:1px solid var(--border2);background:#fff">
     </div>
   `).join('') || '<div style="color:var(--dim);font-size:.76rem">keine</div>';
+}
+
+function updateAdjTarget(i, val){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.adj[i].targetCode = val;
+  renderPreview();
+}
+
+function adjShieldHtml(a){
+  const shield = roadShieldHtml(a.code);
+  const parsed = a.targetCode && typeof simParseCode==='function' ? simParseCode(a.targetCode) : null;
+  if(!parsed || !PROJECT.routes[parsed.routeKey]) return shield;
+  return `<span class="switchable" style="cursor:pointer" onclick="simSwitchToCode('${a.targetCode.replace(/'/g,"\\'")}','${simState.route?simState.route.name:''}')">${shield}</span>`;
+}
+
+function updateAdjCodeSilent(i, val){
+  const route = PROJECT.routes[activeRouteKey];
+  const s = curSteps(route)[activeStepIdx];
+  s.adj[i].code = val;
+  renderPreview();
 }
 
 function updateAdjDests(i, val){
@@ -1023,7 +1046,15 @@ function roadShieldHtml(code, dashed){
 function looksLikeRouteCode(code){
   return /^[A-ZÄÖÜ]{1,3}\d/.test(String(code).trim());
 }
-const DEST_COLOR_WORDS = { grün:'#00875a', blau:'#1a56db', rot:'#c0392b', gelb:'#ffae00', orange:'#ff8b00', weiß:'#ffffff', schwarz:'#000000' };
+const DEST_COLOR_WORDS = {
+  grün:   { bg:'#00875a', text:'#fff' },
+  blau:   { bg:'#1a56db', text:'#fff' },
+  rot:    { bg:'#c0392b', text:'#fff' },
+  gelb:   { bg:'#ffae00', text:'#1b2430' },
+  orange: { bg:'#ff8b00', text:'#fff' },
+  weiß:   { bg:'#ffffff', text:'#1b2430' },
+  schwarz:{ bg:'#000000', text:'#fff' },
+};
 function badgeClassLocal(code){
   if(!code) return 'a';
   if(/^[A-ZÄÖÜ]{3}\d/.test(code)) return 'w';
@@ -1220,6 +1251,40 @@ function renderPreview(){
         <div style="width:100%;font-size:.84rem;font-family:'Barlow','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:600">${kmRows || '<div style="color:#8a94a3;font-size:.76rem;font-weight:500;padding:.2rem 0">keine Orte eingetragen</div>'}</div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${postsWrap(boardKm)}</div>`;
+
+  } else if(s.stopType==='vba'){
+    const n = vbaEnsureArrays(s);
+    function vbaABoardP(val){
+      if(val==='x') return `<div style="background:#111;border-radius:4px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6rem;color:#e03030">✕</div>`;
+      if(val==='clear') return `<div style="background:#111;border-radius:4px;width:54px;height:54px;"></div>`;
+      if(val==='open') return `<div style="background:#111;border-radius:4px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.6rem;color:#2fcf6a">🡫</div>`;
+      if(val==='mergeLeft'||val==='mergeRight') return `<div style="background:#111;border-radius:4px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.3rem;color:#fff" class="symbol-font">${val==='mergeLeft'?'🡯':'🡮'}</div>`;
+      if(VBA_A_ENDE_ICON[val]) return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${SIGNS[VBA_A_ENDE_ICON[val]]||''}</div>`;
+      if(val && SIGNS['Tempolimit'+val]) return `<div style="width:54px;height:54px;display:flex;align-items:center;justify-content:center">${SIGNS['Tempolimit'+val]}</div>`;
+      return `<div style="background:#fff;border:4px solid #c0392b;border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1b2430">${val||''}</div>`;
+    }
+    function vbaBBoardP(val, infoText){
+      if(val==='Achtung'){
+        const icon = SIGNS['Achtung'];
+        return `<div style="background:#111;border-radius:4px;width:54px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px;gap:2px">
+          ${icon?`<div style="width:100%;height:32px">${icon}</div>`:`<span style="color:#ffb300;font-size:1.4rem">⚠</span>`}
+          ${infoText?`<span style="color:#fff;font-size:.56rem;text-align:center">${infoText}</span>`:''}
+        </div>`;
+      }
+      const iconKey = val ? (VBA_B_ICON_MAP[val] || val) : null;
+      const icon = iconKey && SIGNS[iconKey] ? SIGNS[iconKey] : null;
+      return `<div style="background:#111;border-radius:4px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;padding:4px">${icon?`<div style="width:100%;height:100%">${icon}</div>`:''}</div>`;
+    }
+    let panelsP = '';
+    for(let i=0;i<n;i++){
+      panelsP += `<div style="display:flex;flex-direction:column;align-items:center;gap:2px">${vbaABoardP((s.vbaA&&s.vbaA[i])||'')}</div>`;
+      if(i<n-1){
+        panelsP += `<div style="display:flex;flex-direction:column;align-items:center;gap:2px">${vbaBBoardP((s.vbaB&&s.vbaB[i])||'', s.vbaBInfo&&s.vbaBInfo[i])}</div>`;
+      }
+    }
+    clusterHtml = `<div class="sign-cluster">
+      <div style="background:#1b2430;border-radius:6px;padding:.5rem;display:flex;gap:.3rem">${panelsP}</div>
+    </div>`;
 
   } else if(s.stopType==='ortsschild'){
     const boardOrt = `<div style="background:#ffd84d;color:#000;border:4px solid #000;border-radius:2px;padding:.5rem 1rem;display:flex;flex-direction:column;align-items:center;min-width:150px;max-width:260px;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif;font-weight:800;font-size:1.3rem;text-align:center">
@@ -1910,7 +1975,8 @@ function applyDestMarkup(text, opts){
   if(colorMatch && DEST_COLOR_WORDS[colorMatch[1].toLowerCase()]){
     text = text.slice(colorMatch[0].length);
     if(!opts.skipColor){
-      colorOpen = `<span style="color:${DEST_COLOR_WORDS[colorMatch[1].toLowerCase()]}">`;
+      const cw = DEST_COLOR_WORDS[colorMatch[1].toLowerCase()];
+      colorOpen = `<span style="background:${cw.bg};color:${cw.text};border-radius:3px;padding:.05em .35em">`;
       colorClose = `</span>`;
     }
   }
@@ -1984,7 +2050,7 @@ function simRenderStep(){
       return `<div class="sign-board-single${(cls2!=='a'?' '+cls2:'')}" style="min-width:170px">
         <div class="custom-svg" style="width:64px;height:64px;margin:0 auto .3rem">${icon2}</div>
         ${s2.num?`<div style="display:flex;justify-content:center;margin-bottom:.3rem"><span style="background:#fff;color:${cls2==='s'?'var(--s-blue)':'var(--a-green)'};border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Barlow Condensed','Noto Sans Symbols 2','Noto Sans Symbols',sans-serif">${s2.num}</span></div>`:''}
-        <div class="dest-block" style="text-align:center">${simDestLines(s2, {skipColor:true}).join('<br>')}</div>
+        <div class="dest-block" style="text-align:center">${s2.stopType==='kreuz' ? applyDestMarkup(s2.name, {skipColor:true}) : simDestLines(s2, {skipColor:true}).join('<br>')}</div>
         <div style="text-align:center;margin-top:.3rem;font-size:.78rem;opacity:.9">${distLabel}</div>
       </div>`;
     }
@@ -2121,9 +2187,12 @@ function simRenderStep(){
     const switchableW = !!parsedW;
     const swAttrW = switchableW ? ` onclick="simSwitchToCode('${(s.targetRoute||'').replace(/'/g,"\\'")}','${route.name}')"` : '';
     const displayCodeW = parsedW ? parsedW.routeKey : (s.targetRoute||'?');
-    const boardW = `<div class="sign-board-single${(badgeClassLocal(displayCodeW)!=='a'?' '+badgeClassLocal(displayCodeW):'')}${switchableW?' switchable':''}"${swAttrW} style="min-width:170px">
-        <div class="route-no">${displayCodeW}</div>
-        <div class="dest-block" style="text-align:center">${s.name || 'weiter'}${switchableW?'<br><span style="font-size:.72rem;opacity:.85">wechseln 🡪</span>':''}</div>
+    const iconW = SIGNS['PfeilGeradeausRechts'];
+    const boardW = `<div class="sign-board-single${(badgeClassLocal(displayCodeW)!=='a'?' '+badgeClassLocal(displayCodeW):'')}${switchableW?' switchable':''}"${swAttrW} style="min-width:210px;max-width:280px">
+        <div style="display:flex;align-items:center;gap:.6rem">
+          <div class="custom-svg" style="width:42px;height:42px;flex-shrink:0">${iconW}</div>
+          <div class="dest-block" style="text-align:left">${roadShieldHtml(displayCodeW)}<br>${applyDestMarkup(s.name || 'weiter')}${switchableW?'<br><span style="font-size:.72rem;opacity:.85">wechseln 🡪</span>':''}</div>
+        </div>
       </div>`;
     clusterHtml = `<div class="sign-cluster">${simPostsWrap(boardW)}</div>`;
 
